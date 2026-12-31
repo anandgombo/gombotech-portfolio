@@ -1,0 +1,50 @@
+<section class="section" id="education" aria-labelledby="education-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">04</span>
+      <div class="section-heading">
+        <p class="eyebrow">Education</p>
+        <h2 id="education-title">Academic<br><span class="text-gradient">foundation.</span></h2>
+      </div>
+      <p class="section-lead">Formal computer applications study, currently advancing through a Master of Computer Applications.</p>
+    </div>
+
+    {% if educations %}
+      <div class="education-layout">
+        <div class="timeline">
+          {% for item in educations %}
+            <article class="timeline-item reveal">
+              <div class="timeline-rail" aria-hidden="true"><span></span></div>
+              <div class="timeline-card">
+                <div class="timeline-top">
+                  <span class="timeline-period">{{ item.display_period }}</span>
+                  {% if item.status_label %}<span class="timeline-status">{{ item.status_label }}</span>{% endif %}
+                </div>
+                <h3>{{ item.degree }}</h3>
+                {% if item.institution %}<p class="timeline-school">{{ item.institution }}</p>{% endif %}
+                {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+              </div>
+            </article>
+          {% endfor %}
+        </div>
+
+        <aside class="education-aside reveal">
+          <span class="aside-icon"><svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg></span>
+          <p class="eyebrow">Academic path</p>
+          <h3>From fundamentals to enterprise systems.</h3>
+          <p>Computer applications study paired with hands-on software projects and a growing focus on ERP business processes.</p>
+          <div class="aside-tags">
+            <span>Computer Applications</span>
+            <span>Python</span>
+            <span>ERP</span>
+          </div>
+        </aside>
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <h3>Education details are being updated.</h3>
+        <p>Please check back soon.</p>
+      </div>
+    {% endif %}
+  </div>
+</section>

@@ -1,0 +1,102 @@
+<section class="section contact-section" id="contact" aria-labelledby="contact-title">
+  <div class="container">
+    <div class="contact-shell reveal">
+      <div class="contact-copy">
+        <p class="eyebrow eyebrow--light">Contact</p>
+        <h2 id="contact-title">Have an opportunity?<br><span class="text-lime">Let's talk.</span></h2>
+        <p class="contact-lead">I am open to early-career opportunities in Python/Django development, ERP development and Microsoft Dynamics 365 F&amp;O functional or technical consulting. Internships and practical collaborations are welcome too.</p>
+
+        <div class="contact-direct">
+          <a class="contact-link" href="mailto:{{ site_profile.email }}" aria-label="Email {{ site_profile.full_name }}">
+            <span class="contact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></span>
+            <span><small>Email</small><strong>{{ site_profile.email }}</strong></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          <a class="contact-link" href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile — opens in a new tab">
+            <span class="contact-icon"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-linkedin"></use></svg></span>
+            <span><small>LinkedIn</small><strong>Connect professionally</strong></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          <a class="contact-link" href="{{ site_profile.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile — opens in a new tab">
+            <span class="contact-icon"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-github"></use></svg></span>
+            <span><small>GitHub</small><strong>Explore my repositories</strong></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          <a class="contact-link" href="{{ site_profile.microsoft_learn_url }}" target="_blank" rel="noopener noreferrer" aria-label="Microsoft Learn profile — opens in a new tab">
+            <span class="contact-icon"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-microsoft"></use></svg></span>
+            <span><small>Microsoft Learn</small><strong>View learning activity</strong></span>
+            <svg class="icon contact-arrow" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="contact-form-card">
+        <div class="form-heading">
+          <h3>Send a message</h3>
+          <p>Share a role, project or idea and I'll get back to you.</p>
+        </div>
+
+        {% if messages %}
+          <div class="form-status form-status--success" role="status">
+            {% for note in messages %}<p>{{ note }}</p>{% endfor %}
+          </div>
+        {% endif %}
+        {% if rate_limited %}
+          <div class="form-status form-status--error" role="alert">
+            <p>Too many messages have been sent from this connection. Please try again in a few minutes.</p>
+          </div>
+        {% endif %}
+        {% if contact_form.non_field_errors %}
+          <div class="form-status form-status--error" role="alert">
+            {% for error in contact_form.non_field_errors %}<p>{{ error }}</p>{% endfor %}
+          </div>
+        {% endif %}
+        <div class="form-status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></div>
+
+        <form class="contact-form" id="contact-form" method="post" action="{% url 'portfolio:contact' %}#contact" novalidate data-contact-form>
+          {% csrf_token %}
+          <input type="hidden" name="form_token" id="id_form_token" value="{{ contact_form_token }}">
+          <div class="honeypot" aria-hidden="true">
+            <label for="id_website">Leave this field empty</label>
+            <input type="text" name="website" id="id_website" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="form-row">
+            <div class="form-field">
+              <label for="id_name">Name</label>
+              <input class="field-input" type="text" id="id_name" name="name" value="{{ contact_form.name.value|default_if_none:'' }}" maxlength="80" minlength="2" autocomplete="name" placeholder="Your name" required{% if contact_form.name.errors %} aria-invalid="true" aria-describedby="name-error"{% endif %}>
+              {% if contact_form.name.errors %}<p class="field-error" id="name-error">{{ contact_form.name.errors.0 }}</p>{% endif %}
+            </div>
+            <div class="form-field">
+              <label for="id_email">Email</label>
+              <input class="field-input" type="email" id="id_email" name="email" value="{{ contact_form.email.value|default_if_none:'' }}" maxlength="254" autocomplete="email" inputmode="email" placeholder="you@example.com" required{% if contact_form.email.errors %} aria-invalid="true" aria-describedby="email-error"{% endif %}>
+              {% if contact_form.email.errors %}<p class="field-error" id="email-error">{{ contact_form.email.errors.0 }}</p>{% endif %}
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="id_subject">Subject</label>
+            <input class="field-input" type="text" id="id_subject" name="subject" value="{{ contact_form.subject.value|default_if_none:'' }}" maxlength="120" minlength="3" autocomplete="off" placeholder="Role, project or collaboration" required{% if contact_form.subject.errors %} aria-invalid="true" aria-describedby="subject-error"{% endif %}>
+            {% if contact_form.subject.errors %}<p class="field-error" id="subject-error">{{ contact_form.subject.errors.0 }}</p>{% endif %}
+          </div>
+
+          <div class="form-field">
+            <div class="field-label-row">
+              <label for="id_message">Message</label>
+              <span class="field-hint"><span id="message-count">0</span> / 4000</span>
+            </div>
+            <textarea class="field-input field-textarea" id="id_message" name="message" rows="5" minlength="20" maxlength="4000" placeholder="Tell me a little about the opportunity or idea..." required{% if contact_form.message.errors %} aria-invalid="true" aria-describedby="message-error"{% endif %}>{{ contact_form.message.value|default_if_none:'' }}</textarea>
+            {% if contact_form.message.errors %}<p class="field-error" id="message-error">{{ contact_form.message.errors.0 }}</p>{% endif %}
+          </div>
+
+          <button class="button button-lime button-full contact-submit" type="submit" id="contact-submit">
+            <span class="button-label">Send message</span>
+            <svg class="icon button-icon" aria-hidden="true"><use href="#icon-send"></use></svg>
+            <span class="button-spinner" aria-hidden="true"></span>
+          </button>
+          <p class="form-privacy"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>Your details are used only to respond to this message.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,36 @@
+# Render.com blueprint (free web service + free PostgreSQL are not permanent: see README).
+services:
+  - type: web
+    name: gombotech-portfolio
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed_portfolio"
+    startCommand: "gunicorn gombotech.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60"
+    healthCheckPath: /healthz/
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.10"
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SITE_URL
+        sync: false
+      - key: ALLOWED_HOSTS
+        sync: false
+      - key: CSRF_TRUSTED_ORIGINS
+        sync: false
+      - key: DATABASE_URL
+        fromDatabase:
+          name: gombotech-db
+          property: connectionString
+      - key: SERVE_MEDIA
+        value: "True"
+      - key: SECURE_HSTS_PRELOAD
+        value: "False"
+
+databases:
+  - name: gombotech-db
+    plan: free
+    databaseName: gombotech
+    user: gombotech

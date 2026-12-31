@@ -1,0 +1,32 @@
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="#top" aria-label="{{ site_profile.brand_name }} — back to top">
+          <span class="brand-name">{{ site_profile.brand_name }}<span class="brand-dot">.</span></span>
+        </a>
+        <p>Business applications, thoughtful interfaces and enterprise-ready thinking.</p>
+      </div>
+      <div class="footer-columns">
+        <div class="footer-column">
+          <h2>Explore</h2>
+          <a href="{% url 'portfolio:home' %}#about">About</a>
+          <a href="{% url 'portfolio:home' %}#projects">Projects</a>
+          <a href="{% url 'portfolio:home' %}#learning">Microsoft Learn</a>
+          <a href="{% url 'portfolio:home' %}#resume">Resume</a>
+        </div>
+        <div class="footer-column">
+          <h2>Connect</h2>
+          <a href="{{ site_profile.github_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a href="{{ site_profile.microsoft_learn_url }}" target="_blank" rel="noopener noreferrer">Microsoft Learn</a>
+          <a href="mailto:{{ site_profile.email }}">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; {{ current_year }} {{ site_profile.brand_name }}. Built by {{ site_profile.full_name }}.</p>
+      <a href="#top" class="back-to-top">Back to top <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up"></use></svg></a>
+    </div>
+  </div>
+</footer>

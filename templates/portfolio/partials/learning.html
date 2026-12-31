@@ -1,0 +1,57 @@
+<section class="section section--learn" id="learning" aria-labelledby="learning-title">
+  <div class="container">
+    <div class="learning-shell reveal">
+      <div class="learning-copy">
+        <p class="eyebrow eyebrow--light">Microsoft Learn</p>
+        <h2 id="learning-title">Always in<br><span class="text-lime">learning mode.</span></h2>
+
+        {% if site_profile.public_badge_count %}
+          <div class="badge-counter">
+            <strong>{{ site_profile.public_badge_count }}+</strong>
+            <span>Microsoft Learn badges earned</span>
+          </div>
+        {% else %}
+          <div class="learning-verified-note">
+            <svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg>
+            <span>Badge totals and credentials appear here only after they are verified.</span>
+          </div>
+        {% endif %}
+
+        <p class="learning-desc">Learning stays close to the work: ERP business processes, Microsoft cloud and AI fundamentals, and the low-code tools that connect them.</p>
+        <a class="button button-lime" href="{{ site_profile.microsoft_learn_url }}" target="_blank" rel="noopener noreferrer">
+          View Microsoft Learn profile
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+        </a>
+      </div>
+
+      <div class="learning-list">
+        {% for item in learning_items %}
+          <article class="learning-card reveal">
+            {% if item.badge_image %}
+              <img class="learning-badge" src="{{ item.badge_image.url }}" alt="{{ item.title }} badge" loading="lazy" decoding="async">
+            {% else %}
+              <span class="learning-icon" aria-hidden="true">
+                <svg class="icon" aria-hidden="true"><use href="#icon-{% cycle 'database' 'cloud' 'sparkles' 'code' %}"></use></svg>
+              </span>
+            {% endif %}
+            <div class="learning-card-copy">
+              <div class="learning-card-top">
+                <span class="learning-status learning-status--{{ item.status }}">{{ item.get_status_display }}</span>
+                {% if item.credential_url %}
+                  <a class="text-link" href="{{ item.credential_url }}" target="_blank" rel="noopener noreferrer" aria-label="View {{ item.title }} credential — opens in a new tab">View credential <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                {% endif %}
+              </div>
+              <h3>{{ item.title }}</h3>
+              <p>{{ item.description }}</p>
+            </div>
+          </article>
+        {% empty %}
+          <div class="learning-empty">
+            <h3>Learning paths are being updated.</h3>
+            <p>Visit the Microsoft Learn profile for the latest activity.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>

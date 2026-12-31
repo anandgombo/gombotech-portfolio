@@ -1,0 +1,53 @@
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">01</span>
+      <div class="section-heading">
+        <p class="eyebrow">About me</p>
+        <h2 id="about-title">Business thinking.<br><span class="text-gradient">Developer execution.</span></h2>
+      </div>
+      <p class="section-lead">A computer applications foundation, a builder's mindset and a clear direction towards enterprise software.</p>
+    </div>
+
+    <div class="about-grid">
+      <article class="about-story reveal">
+        <svg class="about-quote" aria-hidden="true"><use href="#icon-quote"></use></svg>
+        <div class="about-copy">{{ site_profile.about_text|linebreaks }}</div>
+        <div class="about-signature">
+          <span class="signature-mark" aria-hidden="true">{{ site_profile.first_name|slice:":1" }}{{ site_profile.last_name|slice:":1" }}</span>
+          <div>
+            <strong>{{ site_profile.full_name }}</strong>
+            <span>{{ site_profile.brand_name }} &middot; Python &amp; ERP</span>
+          </div>
+        </div>
+      </article>
+
+      <div class="about-facts">
+        <article class="fact-card reveal">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-graduation"></use></svg></span>
+          <div>
+            <p class="fact-label">Education</p>
+            <h3>BCA graduate. MCA student.</h3>
+            <p>Building on a computer applications foundation with MCA studies in progress, 2025&ndash;2027.</p>
+          </div>
+        </article>
+        <article class="fact-card fact-card--accent reveal">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-code"></use></svg></span>
+          <div>
+            <p class="fact-label">Build focus</p>
+            <h3>Business applications with Python &amp; Django.</h3>
+            <p>Practical software projects with relational data, secure backends and considered interfaces.</p>
+          </div>
+        </article>
+        <article class="fact-card reveal">
+          <span class="fact-icon"><svg class="icon" aria-hidden="true"><use href="#icon-cloud"></use></svg></span>
+          <div>
+            <p class="fact-label">ERP direction</p>
+            <h3>Microsoft Dynamics 365 F&amp;O.</h3>
+            <p>Studying Finance, Supply Chain, Procurement, Inventory and Manufacturing business processes.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>

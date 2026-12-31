@@ -1,0 +1,108 @@
+﻿# GomboTech — Portfolio of Anand Jaiswal
+
+Personal portfolio of **Anand Jaiswal** (brand: **GomboTech**) — Python Django Developer | Microsoft Dynamics 365 F&O | ERP Developer.
+
+Built with Django 5.2 LTS, Django REST Framework, PostgreSQL (SQLite locally), Bootstrap-free hand-written CSS and vanilla JS, with server-rendered HTML, SEO metadata, sitemap, robots.txt, JSON-LD Person schema and a secured contact form.
+
+## Features
+
+- Premium responsive single-page portfolio: hero, about, technical skills, featured projects (6), Microsoft Learn, education, resume, contact
+- Dark / light theme (saved to localStorage, respects OS preference)
+- Accessible: skip link, focus styles, 44px touch targets, `prefers-reduced-motion`, WCAG AA contrast in both themes
+- Interactive project cards with a native `<dialog>` detail view (technologies, modules/features, honest status labels, links only when set)
+- Resume section with inline PDF preview, download and "last updated" date; PDF generated only from verified facts
+- Contact form: server-side validation, signed timestamp token (minimum fill time), honeypot, per-IP rate limiting, optional SMTP delivery, messages always stored in admin
+- Microsoft Learn badges shown only when the badge count is marked verified in admin
+- Django admin for all content: site profile, skill categories (with inline skills), projects, learning items, education, resumes, contact messages
+- REST API (read-only): `/api/v1/profile/`, `/api/v1/projects/`, `/api/v1/skills/`, `/api/v1/learning/`, `/api/v1/education/`
+- Security headers middleware (CSP, Permissions-Policy), `nosniff`, referrer policy, COOP, X-Frame-Options
+- SEO: canonical, Open Graph, Twitter cards, JSON-LD, `/sitemap.xml`, `/robots.txt`, `site.webmanifest`, raster icons and OG cover
+- Health check at `/healthz/`
+
+## Quick start (local)
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+copy .env.example .env        # optional for local; defaults work
+python manage.py migrate
+python manage.py seed_portfolio   # idempotent; preserves admin edits
+python manage.py createsuperuser
+python manage.py runserver
+```
+
+Open http://127.0.0.1:8000/ — admin at http://127.0.0.1:8000/admin/
+
+Local uses SQLite (`db.sqlite3`) and console email. Set `DATABASE_URL` for PostgreSQL.
+
+## Content management
+
+Everything public is edited in `/admin/` without touching code:
+
+| Model | What it controls |
+| --- | --- |
+| Site profile | Name, brand, headline, hero/about text, email, GitHub/LinkedIn/Microsoft Learn URLs, badge count (+ "Badge count verified" checkbox), SEO title/description |
+| Skill categories (+ inline skills) | Category cards and skill descriptions (no percentages) |
+| Projects | Title, tagline, description, technologies (comma-separated), highlights (one per line), status (In Development / Completed / Live / Concept), motif, year, repo URL, live URL, screenshot, featured, published, order |
+| Learning items | Microsoft Learn / Power Platform / Azure & AI focus cards, optional credential URL and badge image |
+| Education | Degree, institution, period label or status label, description (no marks/CGPA) |
+| Resumes | Upload a PDF (max 5 MB). Mark one active; its `updated_on` date is shown on the site |
+| Contact messages | Stored submissions with read flag and email delivery status |
+
+`python manage.py seed_portfolio --refresh-resume` regenerates the baseline resume PDF from verified facts.
+
+## Tests
+
+```powershell
+.\.venv\Scripts\python.exe manage.py test portfolio
+```
+
+52 tests cover home rendering, honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
+
+## Environment variables
+
+See `.env.example`. Key ones: `DEBUG`, `SECRET_KEY` (50+ chars required when `DEBUG=False`), `ALLOWED_HOSTS`, `SITE_URL`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `SERVE_MEDIA`, `CONTACT_*`, `EMAIL_*`, `TRUST_X_FORWARDED_FOR` (only enable behind a proxy you control).
+
+When `DEBUG=False`, settings enforce HTTPS redirect, secure cookies, HSTS (preload off by default) and hashed/compressed static files via WhiteNoise.
+
+## Deployment
+
+Included: `Dockerfile`, `.dockerignore`, `render.yaml` (Render blueprint: free web service + free PostgreSQL), `.env.example`, `requirements.txt`, `.gitignore`.
+
+### Option A — Render (free tier)
+
+1. Push this repository to GitHub.
+2. Render dashboard → New → Blueprint → pick the repo (uses `render.yaml`), or create a Web Service + PostgreSQL manually with:
+   - Build: `pip install -r requirements.txt && python manage.py collectstatic --noinput && python manage.py migrate --noinput && python manage.py seed_portfolio`
+   - Start: `gunicorn gombotech.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60`
+   - Health check path: `/healthz/`
+3. Set `SITE_URL` to your `https://<service>.onrender.com`, and `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` to the same host (HTTPS).
+4. Run `python manage.py createsuperuser` in the Render shell, then update content in admin.
+
+Free-tier caveats: the web service sleeps after ~15 minutes idle (cold start ~30-60 s); the free PostgreSQL instance expires after ~30 days; the filesystem is ephemeral, so an uploaded resume PDF in `/media` is lost on redeploy — the seed step regenerates the baseline PDF from `portfolio/documents/` on each deploy, and you can re-upload in admin (or attach a persistent disk on a paid plan). Render provides HTTPS automatically.
+
+### Option B — Docker anywhere
+
+```bash
+docker build -t gombotech-portfolio .
+docker run -p 8000:8000 -e DEBUG=False -e SECRET_KEY=<50+ chars> -e SITE_URL=https://your.domain -e ALLOWED_HOSTS=your.domain gombotech-portfolio
+```
+
+## Project structure
+
+```
+gombotech/            settings, urls, wsgi/asgi
+portfolio/            models, admin, forms, views, services, api, sitemaps, middleware, resume_builder
+portfolio/management/commands/seed_portfolio.py
+portfolio/documents/  baseline resume PDF generated from verified facts
+portfolio/tests/      test suite
+templates/            base.html, 404.html, portfolio/home.html + partials
+static/               css/main.css, js/main.js, fonts (self-hosted OFL), img, site.webmanifest
+```
+
+## Honesty notes
+
+- All six projects are seeded as **In Development** with empty repository/live URLs; nothing is fabricated.
+- The "170+" Microsoft Learn badge claim is stored as unverified and stays hidden until you tick **Badge count verified** in admin.
+- No employment history, marks or CGPA are invented.

@@ -1,0 +1,108 @@
+<section class="hero" id="home" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <div class="hero-grid"></div>
+    <div class="hero-orb hero-orb--one"></div>
+    <div class="hero-orb hero-orb--two"></div>
+  </div>
+
+  <div class="container hero-layout">
+    <div class="hero-copy">
+      <p class="eyebrow hero-eyebrow reveal"><span class="pulse-dot"></span>{{ site_profile.hero_kicker }}<span class="eyebrow-rule" aria-hidden="true"></span>{{ site_profile.brand_name }}</p>
+      <h1 class="hero-title reveal" id="hero-title">{{ site_profile.first_name }}{% if site_profile.last_name %} <span class="text-gradient">{{ site_profile.last_name }}.</span>{% endif %}</h1>
+      <p class="hero-role reveal">{{ site_profile.headline }}</p>
+      <p class="hero-description reveal">{{ site_profile.hero_description }}</p>
+
+      <div class="hero-actions reveal">
+        <a class="button button-primary" href="#projects">
+          View My Projects
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-down"></use></svg>
+        </a>
+        {% if resume %}
+          <a class="button button-secondary" href="{{ resume.download_url }}">
+            <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+            Download Resume
+          </a>
+        {% else %}
+          <span class="button button-secondary is-disabled" aria-disabled="true">Resume coming soon</span>
+        {% endif %}
+        <a class="button button-quiet" href="#contact">
+          Contact Me
+          <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+        </a>
+      </div>
+
+      <div class="hero-meta reveal">
+        <span class="hero-availability"><span class="pulse-dot"></span>Open to developer opportunities</span>
+        <span class="meta-sep" aria-hidden="true"></span>
+        <span>BCA graduate &middot; MCA student (2025&ndash;2027)</span>
+      </div>
+
+      <div class="hero-socials reveal">
+        <span class="hero-socials-label">Find me on</span>
+        <a class="social-link" href="{{ site_profile.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub — opens in a new tab">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#icon-github"></use></svg>GitHub
+        </a>
+        <a class="social-link" href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — opens in a new tab">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#icon-linkedin"></use></svg>LinkedIn
+        </a>
+        <a class="social-link" href="{{ site_profile.microsoft_learn_url }}" target="_blank" rel="noopener noreferrer" aria-label="Microsoft Learn — opens in a new tab">
+          <svg class="icon icon--fill" aria-hidden="true"><use href="#icon-microsoft"></use></svg>Microsoft Learn
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-tilt>
+      <div class="hero-stage">
+        <div class="stage-ring stage-ring--one" aria-hidden="true"></div>
+        <div class="stage-ring stage-ring--two" aria-hidden="true"></div>
+
+        <div class="code-window" aria-hidden="true">
+          <div class="code-window-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="window-file">erp_engine.py</span>
+            <span class="window-tag">Python</span>
+          </div>
+          <pre class="code-block"><code><span class="c-muted">from</span> django.db <span class="c-muted">import</span> models
+
+<span class="c-muted">class</span> <span class="c-key">PurchaseOrder</span>(models.Model):
+    vendor = models.<span class="c-key">ForeignKey</span>(...)
+    status = models.<span class="c-key">CharField</span>(...)
+
+    <span class="c-muted">def</span> <span class="c-key">approve</span>(self):
+        self.status = <span class="c-str">"approved"</span>
+        self.<span class="c-key">save</span>()</code></pre>
+          <div class="code-window-status">
+            <span><i class="status-light"></i>system check</span>
+            <span>0 issues</span>
+          </div>
+        </div>
+
+        <div class="floating-card floating-card--erp" aria-hidden="true">
+          <span class="float-badge">ERP</span>
+          <div><small>Business flow</small><strong>Procure to pay</strong></div>
+          <span class="float-check"><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg></span>
+        </div>
+
+        <div class="floating-card floating-card--stack" aria-hidden="true">
+          <div class="float-avatar">AJ</div>
+          <div><small>Building with</small><strong>Python &middot; Django &middot; D365</strong></div>
+        </div>
+
+        <div class="floating-pill floating-pill--api" aria-hidden="true"><span></span>REST API</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="stack-marquee reveal" role="group" aria-label="Core technologies">
+      <div class="stack-track">
+        <div class="stack-group">
+          <span>Python</span><span>Django</span><span>Django REST Framework</span><span>PostgreSQL</span><span>Microsoft Dynamics 365 F&amp;O</span><span>ERP</span><span>Bootstrap 5</span><span>SQL</span>
+        </div>
+        <div class="stack-group" aria-hidden="true">
+          <span>Python</span><span>Django</span><span>Django REST Framework</span><span>PostgreSQL</span><span>Microsoft Dynamics 365 F&amp;O</span><span>ERP</span><span>Bootstrap 5</span><span>SQL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

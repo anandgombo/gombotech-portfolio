@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block body_class %}home-page{% endblock %}
+
+{% block structured_data %}
+  {% if person_schema %}<script type="application/ld+json">{{ person_schema }}</script>{% endif %}
+{% endblock %}
+
+{% block content %}
+  {% include "portfolio/partials/hero.html" %}
+  {% include "portfolio/partials/about.html" %}
+  {% include "portfolio/partials/skills.html" %}
+  {% include "portfolio/partials/projects.html" %}
+  {% include "portfolio/partials/learning.html" %}
+  {% include "portfolio/partials/education.html" %}
+  {% include "portfolio/partials/resume.html" %}
+  {% include "portfolio/partials/contact.html" %}
+{% endblock %}

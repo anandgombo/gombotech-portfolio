@@ -1,0 +1,50 @@
+{% load static %}<header class="site-header" id="top" data-header>
+  <div class="container header-inner">
+    <a class="brand" href="{% url 'portfolio:home' %}" aria-label="{{ site_profile.brand_name }} — home">
+      <img src="{% static 'img/favicon.svg' %}" width="38" height="38" alt="">
+      <span class="brand-name">{{ site_profile.brand_name }}<span class="brand-dot">.</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="{% url 'portfolio:home' %}#about">About</a>
+      <a href="{% url 'portfolio:home' %}#skills">Skills</a>
+      <a href="{% url 'portfolio:home' %}#projects">Projects</a>
+      <a href="{% url 'portfolio:home' %}#learning">Microsoft Learn</a>
+      <a href="{% url 'portfolio:home' %}#resume">Resume</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-button theme-toggle" type="button" id="theme-toggle" aria-label="Switch to light theme" title="Switch theme">
+        <svg class="icon theme-icon-sun" aria-hidden="true"><use href="#icon-sun"></use></svg>
+        <svg class="icon theme-icon-moon" aria-hidden="true"><use href="#icon-moon"></use></svg>
+      </button>
+      <a class="button button-primary button-small header-cta" href="{% url 'portfolio:home' %}#contact">
+        Let's talk
+        <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg>
+      </a>
+      <button class="icon-button menu-toggle" type="button" id="menu-toggle" aria-controls="mobile-menu" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="icon menu-icon-open" aria-hidden="true"><use href="#icon-menu"></use></svg>
+        <svg class="icon menu-icon-close" aria-hidden="true"><use href="#icon-close"></use></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <nav class="container mobile-nav" aria-label="Mobile navigation">
+      <a href="{% url 'portfolio:home' %}#about"><span>01</span>About</a>
+      <a href="{% url 'portfolio:home' %}#skills"><span>02</span>Skills</a>
+      <a href="{% url 'portfolio:home' %}#projects"><span>03</span>Projects</a>
+      <a href="{% url 'portfolio:home' %}#learning"><span>04</span>Microsoft Learn</a>
+      <a href="{% url 'portfolio:home' %}#education"><span>05</span>Education</a>
+      <a href="{% url 'portfolio:home' %}#resume"><span>06</span>Resume</a>
+      <a href="{% url 'portfolio:home' %}#contact"><span>07</span>Contact</a>
+      <div class="mobile-socials" aria-label="Social profiles">
+        <a href="{{ site_profile.github_url }}" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-github"></use></svg></a>
+        <a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-linkedin"></use></svg></a>
+        <a href="{{ site_profile.microsoft_learn_url }}" target="_blank" rel="noopener noreferrer" aria-label="Microsoft Learn profile"><svg class="icon icon--fill" aria-hidden="true"><use href="#icon-microsoft"></use></svg></a>
+        <a href="mailto:{{ site_profile.email }}" aria-label="Email {{ site_profile.full_name }}"><svg class="icon" aria-hidden="true"><use href="#icon-mail"></use></svg></a>
+      </div>
+    </nav>
+  </div>
+</header>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>

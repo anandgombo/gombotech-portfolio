@@ -1,0 +1,61 @@
+<section class="section section--alt" id="resume" aria-labelledby="resume-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">05</span>
+      <div class="section-heading">
+        <p class="eyebrow">Resume</p>
+        <h2 id="resume-title">The one-page<br><span class="text-gradient">overview.</span></h2>
+      </div>
+      <p class="section-lead">Education, technical toolkit, project work and learning focus &mdash; ready to preview or download as a PDF.</p>
+    </div>
+
+    <div class="resume-shell reveal">
+      <div class="resume-preview">
+        {% if resume %}
+          <div class="resume-frame">
+            <iframe src="{{ resume.preview_url }}#view=FitH&amp;toolbar=0&amp;navpanes=0&amp;scrollbar=0" title="Preview of {{ resume.title }}" loading="lazy"></iframe>
+            <noscript><p class="resume-noscript">Your browser cannot show the inline preview. Use the download button to open the PDF.</p></noscript>
+          </div>
+          <div class="resume-preview-bar">
+            <span><svg class="icon" aria-hidden="true"><use href="#icon-clock"></use></svg>Last updated {{ resume.updated_on|date:"F j, Y" }}</span>
+            <a class="text-link" href="{{ resume.preview_url }}" target="_blank" rel="noopener noreferrer">Open full preview <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+          </div>
+        {% else %}
+          <div class="resume-placeholder">
+            <span class="resume-placeholder-icon"><svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg></span>
+            <h3>Resume coming soon.</h3>
+            <p>The latest PDF has not been published yet.</p>
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="resume-copy">
+        <p class="eyebrow">At a glance</p>
+        <h3>Ready for the next conversation.</h3>
+        <p>{{ site_profile.full_name }}'s resume stays strictly factual: education, technical skills, project work and learning focus. No invented job titles or experience.</p>
+        <ul class="resume-points">
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>BCA graduate and MCA student (2025&ndash;2027)</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Python, Django, DRF and relational databases</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>ERP and Microsoft Dynamics 365 F&amp;O learning focus</span></li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-check"></use></svg><span>Six practical software projects, honestly labelled</span></li>
+        </ul>
+
+        {% if resume %}
+          <div class="resume-actions">
+            <a class="button button-primary" href="{{ resume.download_url }}">
+              <svg class="icon" aria-hidden="true"><use href="#icon-download"></use></svg>
+              Download Resume (PDF)
+            </a>
+            <a class="button button-secondary" href="{{ resume.preview_url }}" target="_blank" rel="noopener noreferrer">
+              Open in new tab
+              <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+            </a>
+          </div>
+          <p class="resume-updated">Version: {{ resume.version_label|default:"Current" }} &middot; Last updated {{ resume.updated_on|date:"F j, Y" }}</p>
+        {% else %}
+          <p class="resume-updated">A downloadable PDF will appear here when published.</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>

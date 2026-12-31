@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Page not found — {{ site_profile.brand_name }}{% endblock %}
+{% block description %}The page you requested could not be found on the {{ site_profile.full_name }} portfolio.{% endblock %}
+{% block robots %}noindex, follow{% endblock %}
+{% block canonical %}{% endblock %}
+{% block og_title %}Page not found — {{ site_profile.brand_name }}{% endblock %}
+{% block og_description %}The page you requested could not be found.{% endblock %}
+{% block og_url %}{{ site_url }}/{% endblock %}
+{% block twitter_title %}Page not found — {{ site_profile.brand_name }}{% endblock %}
+{% block twitter_description %}The page you requested could not be found.{% endblock %}
+
+{% block content %}
+<section class="error-page">
+  <div class="hero-bg" aria-hidden="true"><div class="hero-grid"></div><div class="hero-orb hero-orb--one"></div></div>
+  <div class="container error-inner">
+    <p class="eyebrow"><span class="pulse-dot"></span>Error 404</p>
+    <h1 class="error-code" aria-label="Error 404">4<span>0</span>4</h1>
+    <h2>This page took a different route.</h2>
+    <p>The link may be old, or the page may have moved. Let's get you back to the work.</p>
+    <div class="error-actions">
+      <a class="button button-primary" href="{% url 'portfolio:home' %}">Back to home <svg class="icon" aria-hidden="true"><use href="#icon-arrow-right"></use></svg></a>
+      <a class="button button-secondary" href="{% url 'portfolio:home' %}#projects">View projects</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

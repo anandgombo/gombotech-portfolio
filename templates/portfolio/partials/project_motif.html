@@ -1,0 +1,76 @@
+{% if project.screenshot %}
+  <img class="project-screenshot" src="{{ project.screenshot.url }}" alt="Screenshot of {{ project.title }}" loading="lazy" decoding="async">
+{% else %}
+  {% if project.motif == "erp" %}
+    <div class="motif motif-erp" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <svg class="erp-links" viewBox="0 0 400 240" preserveAspectRatio="none">
+        <path d="M200 120 55 38M200 120 55 120M200 120 55 202M200 120 345 38M200 120 345 120M200 120 345 202"/>
+      </svg>
+      <div class="erp-hub"><span>LEMON</span><strong>ERP</strong></div>
+      <span class="erp-node erp-node--1">Finance</span>
+      <span class="erp-node erp-node--2">Procurement</span>
+      <span class="erp-node erp-node--3">Inventory</span>
+      <span class="erp-node erp-node--4">Sales</span>
+      <span class="erp-node erp-node--5">Warehouse</span>
+      <span class="erp-node erp-node--6">Manufacturing</span>
+    </div>
+  {% elif project.motif == "code" %}
+    <div class="motif motif-code" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="mini-app">
+        <div class="mini-app-bar"><span></span><span></span><span></span><em>lemon_code / workspace</em></div>
+        <div class="mini-app-body">
+          <aside class="mini-sidebar"><i class="is-active"></i><i></i><i></i><i></i><i></i></aside>
+          <div class="mini-board">
+            <div class="mini-column"><small>To do</small><div class="mini-task"><i></i><i class="short"></i></div><div class="mini-task"><i></i><i class="short"></i></div></div>
+            <div class="mini-column"><small>Doing</small><div class="mini-task is-accent"><i></i><i class="short"></i></div><div class="mini-task"><i></i><i class="short"></i></div></div>
+            <div class="mini-column"><small>Done</small><div class="mini-task is-done"><i></i><i class="short"></i></div><div class="mini-task is-done"><i></i><i class="short"></i></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="mini-snippet"><span>&lt;/&gt;</span><div><i></i><i class="short"></i></div></div>
+    </div>
+  {% elif project.motif == "cart" %}
+    <div class="motif motif-cart" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="shop-grid">
+        <div class="shop-item"><span class="shop-thumb thumb-a"></span><i></i><i class="short"></i></div>
+        <div class="shop-item shop-item--lift"><span class="shop-thumb thumb-b"></span><i></i><i class="short"></i></div>
+        <div class="shop-item"><span class="shop-thumb thumb-c"></span><i></i><i class="short"></i></div>
+      </div>
+      <div class="floating-pill"><span class="pill-dot"></span>Cart <b>+</b></div>
+    </div>
+  {% elif project.motif == "bank" %}
+    <div class="motif motif-bank" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel bank-panel">
+        <div class="app-panel-head"><small>Account overview</small><span class="panel-chip">Secure</span></div>
+        <div class="balance-bar"><i></i><i class="short"></i></div>
+        <div class="bank-chart"><span style="height:38%"></span><span style="height:62%"></span><span style="height:48%"></span><span style="height:80%"></span><span style="height:58%"></span><span style="height:92%"></span><span style="height:70%"></span></div>
+        <div class="bank-rows"><div><i class="row-dot"></i><i></i></div><div><i class="row-dot row-dot--alt"></i><i></i></div></div>
+      </div>
+      <div class="bank-card"><span></span><i></i><i class="short"></i></div>
+    </div>
+  {% elif project.motif == "hotel" %}
+    <div class="motif motif-hotel" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel hotel-panel">
+        <div class="app-panel-head"><small>Reservations</small><span class="panel-chip">Today</span></div>
+        <div class="calendar-row"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+        <div class="calendar-grid"><i></i><i></i><i class="is-booked"></i><i></i><i class="is-booked is-long"></i><i></i><i></i><i></i><i></i><i></i><i class="is-booked"></i><i></i><i class="is-selected"></i><i></i><i></i></div>
+      </div>
+      <div class="room-key"><span class="key-ring"></span><div><i></i><i class="short"></i></div></div>
+    </div>
+  {% else %}
+    <div class="motif motif-college" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel college-panel">
+        <div class="app-panel-head"><small>Student records</small><span class="panel-chip">Academics</span></div>
+        <div class="student-row"><span class="student-avatar">A</span><div><i></i><i class="short"></i></div></div>
+        <div class="student-bars"><span><i style="width:84%"></i></span><span><i style="width:64%"></i></span><span><i style="width:74%"></i></span></div>
+      </div>
+      <div class="course-card"><span class="course-icon">&lt;/&gt;</span><div><i></i><i class="short"></i></div></div>
+    </div>
+  {% endif %}
+{% endif %}
