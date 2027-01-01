@@ -221,20 +221,31 @@ class SeedCommandTests(TempMediaMixin, TestCase):
     def test_seeded_projects_are_live_and_link_to_real_deployments(self):
         call_command("seed_portfolio", verbosity=0)
         live = Project.objects.filter(status=Project.Status.LIVE)
-        planned = Project.objects.filter(status=Project.Status.IN_DEVELOPMENT)
-        self.assertEqual(live.count(), 6)
-        self.assertEqual(planned.count(), 9)
+        self.assertEqual(live.count(), 15)
+        self.assertFalse(Project.objects.filter(status=Project.Status.IN_DEVELOPMENT).exists())
         for project in live:
             self.assertTrue(project.is_published)
             self.assertTrue(project.repo_url.startswith("https://github.com/anandgombo/"))
             self.assertTrue(project.live_url.startswith("https://"))
             self.assertTrue(project.live_url.endswith(".onrender.com"))
             self.assertEqual(project.has_demo_login, bool(project.demo_username))
-        # Planned projects are shown honestly: no invented repository or demo links.
-        for project in planned:
-            self.assertTrue(project.is_published)
-            self.assertEqual(project.repo_url, "")
-            self.assertEqual(project.live_url, "")
+        # The nine deployed demo apps each ship a public demo login and their own repository.
+        slugs = set(live.values_list("slug", flat=True))
+        for slug in (
+            "gombo-ai",
+            "ai-job-search-automation",
+            "e-commerce-platform",
+            "erp-management-system",
+            "supermarket-management-system",
+            "bank-management-system",
+            "hotel-management-system",
+            "college-management-system",
+            "exam-seating-management-system",
+        ):
+            self.assertIn(slug, slugs)
+            project = live.get(slug=slug)
+            self.assertEqual(project.repo_url, f"https://github.com/anandgombo/{slug}")
+            self.assertEqual(project.demo_username, "demo")
 
     def test_seeded_badge_count_is_shown_as_verified(self):
         call_command("seed_portfolio", verbosity=0)
