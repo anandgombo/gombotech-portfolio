@@ -1,0 +1,105 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#090b0d">
+  <title>Starting {{ project.title }}</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+           background: #090b0d; color: #f4f4f5; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    .wake { width: min(560px, 100%); padding: 32px 28px; border: 1px solid #1f2429; border-radius: 18px; background: #0f1216; }
+    .wake-eyebrow { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: rgb(199, 244, 63); }
+    .wake-title { margin: 0 0 16px; font-size: 28px; line-height: 1.2; }
+    .wake-status { margin: 0 0 16px; font-size: 17px; line-height: 1.5; }
+    .wake-progress { height: 4px; overflow: hidden; border-radius: 999px; background: #1f2429; margin: 0 0 22px; }
+    .wake-progress span { display: block; width: 40%; height: 100%; border-radius: inherit; background: rgb(199, 244, 63);
+                          animation: wake-slide 1.4s ease-in-out infinite; }
+    .wake[data-state="ready"] .wake-progress span, .wake[data-state="down"] .wake-progress span { animation: none; width: 100%; }
+    @keyframes wake-slide { 0% { transform: translateX(-100%); } 100% { transform: translateX(260%); } }
+    @media (prefers-reduced-motion: reduce) { .wake-progress span { animation: none; width: 100%; } }
+    .wake-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 18px; }
+    .wake-button { display: inline-flex; align-items: center; min-height: 44px; padding: 0 20px; border-radius: 999px;
+                   background: rgb(199, 244, 63); color: #090b0d; font-weight: 700; text-decoration: none; }
+    .wake-back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 8px; color: #c9ced3; font-weight: 600; }
+    .wake-button:focus-visible, .wake-back:focus-visible { outline: 2px solid rgb(199, 244, 63); outline-offset: 3px; }
+    .wake-note { margin: 0; font-size: 14px; line-height: 1.55; color: #9aa3ab; }
+  </style>
+</head>
+<body>
+  <main class="wake" id="wake" data-state="checking" data-slug="{{ project.slug }}" data-live-url="{{ project.live_url }}">
+    <p class="wake-eyebrow">Live demo</p>
+    <h1 class="wake-title">{{ project.title }}</h1>
+    <p class="wake-status" data-wake-message role="status" aria-live="polite">Checking whether the demo server is awake&hellip;</p>
+    <div class="wake-progress" aria-hidden="true"><span></span></div>
+    <p class="wake-actions">
+      <a class="wake-button" href="{{ project.live_url }}" rel="noopener">Open live site now</a>
+      <a class="wake-back" href="/#projects">Back to portfolio</a>
+    </p>
+    <p class="wake-note">Free hosting puts the demo to sleep after a few idle minutes. This page opens the demo by itself the moment its server answers &mdash; usually 1&ndash;2 minutes.</p>
+  </main>
+  <script>
+  (function () {
+    "use strict";
+    var page = document.getElementById("wake");
+    if (!page) { return; }
+    var slug = page.getAttribute("data-slug");
+    var liveUrl = page.getAttribute("data-live-url");
+    var message = page.querySelector("[data-wake-message]");
+    var POLL_MS = 3000;
+    var MAX_TRIES = 60;
+    var tries = 0;
+
+    function show(state, text) {
+      page.setAttribute("data-state", state);
+      message.textContent = text;
+    }
+
+    function openLive(text) {
+      show("ready", text);
+      window.location.replace(liveUrl);
+    }
+
+    function poll() {
+      tries += 1;
+      window.fetch("/api/v1/projects/" + encodeURIComponent(slug) + "/status/", { headers: { Accept: "application/json" } })
+        .then(function (response) { return response.ok ? response.json() : { state: "down" }; })
+        .then(function (data) {
+          var state = data && data.state ? data.state : "down";
+          if (state === "ready" || state === "unknown") {
+            openLive("Demo server is awake \u2014 opening the live site\u2026");
+            return;
+          }
+          if (state === "waking") {
+            show("waking", "The demo server is starting up \u2014 usually 1\u20132 minutes. Keep this tab open; the live site opens by itself.");
+          } else {
+            show("waking", "Still starting up\u2026 free hosting can take a couple of minutes.");
+          }
+          if (tries < MAX_TRIES) {
+            window.setTimeout(poll, POLL_MS);
+          } else {
+            show("down", "This is taking longer than usual. Open the live site below \u2014 it may still be waking up.");
+          }
+        })
+        .catch(function () {
+          if (tries < MAX_TRIES) {
+            window.setTimeout(poll, POLL_MS);
+          } else {
+            show("down", "Could not check the demo server. Try the button below in a minute.");
+          }
+        });
+    }
+
+    if (typeof window.fetch !== "function") {
+      window.location.replace(liveUrl);
+      return;
+    }
+    poll();
+  })();
+  </script>
+</body>
+</html>

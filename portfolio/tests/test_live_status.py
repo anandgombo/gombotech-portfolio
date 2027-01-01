@@ -142,3 +142,39 @@ class WakeNoteDisplayTests(TestCase):
         make_project(live_url="")
         html = self.client.get("/").content.decode()
         self.assertNotIn("data-live-wake", html)
+
+
+class WakeRedirectPageTests(TestCase):
+    """Clicking "Live" goes through a waiting page that opens the demo once its server answers."""
+
+    def test_wake_page_waits_then_opens_the_live_site(self):
+        make_project()
+        response = self.client.get("/wake/chatbot/")
+        self.assertEqual(response.status_code, 200)
+        html = response.content.decode()
+        self.assertIn('data-live-url="https://chatbot-z3rd.onrender.com"', html)
+        self.assertIn('data-slug="chatbot"', html)
+        self.assertIn("/api/v1/projects/", html)
+        self.assertIn('content="noindex, nofollow"', html)
+        self.assertIn("no-store", response["Cache-Control"])
+
+    def test_wake_page_needs_a_live_url(self):
+        make_project(live_url="")
+        self.assertEqual(self.client.get("/wake/chatbot/").status_code, 404)
+
+    def test_wake_page_is_404_for_unpublished_or_unknown_projects(self):
+        make_project(is_published=False)
+        self.assertEqual(self.client.get("/wake/chatbot/").status_code, 404)
+        self.assertEqual(self.client.get("/wake/unknown/").status_code, 404)
+
+    def test_both_live_links_route_through_the_wake_page(self):
+        make_project()
+        html = self.client.get("/").content.decode()
+        self.assertEqual(html.count('data-live-go="/wake/chatbot/"'), 2)
+        # The plain link is still there for visitors without JavaScript.
+        self.assertIn('href="https://chatbot-z3rd.onrender.com"', html)
+
+    def test_no_wake_links_without_a_live_url(self):
+        make_project(live_url="")
+        html = self.client.get("/").content.decode()
+        self.assertNotIn("data-live-go", html)

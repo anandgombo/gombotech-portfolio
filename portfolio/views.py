@@ -6,7 +6,7 @@ from django.core.files.base import ContentFile
 from django.contrib import messages
 from django.db import connection
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
-from django.shortcuts import redirect, render
+from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
 from django.utils.cache import patch_cache_control
 from django.utils.safestring import mark_safe
@@ -204,3 +204,14 @@ def robots_txt(request):
         "",
     ]
     return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
+
+
+@require_GET
+def project_wake(request, slug):
+    """Waiting page between clicking "Live" and the free-hosted demo answering."""
+    project = get_object_or_404(Project, slug=slug, is_published=True)
+    if not project.live_url:
+        raise Http404("This project has no live site.")
+    response = render(request, "portfolio/wake.html", {"project": project})
+    patch_cache_control(response, no_store=True)
+    return response

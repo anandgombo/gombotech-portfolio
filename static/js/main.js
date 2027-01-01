@@ -633,3 +633,21 @@
   bar.hidden = false;
   apply();
 })();
+
+/* Free-hosted demos sleep when idle: a "Live" click opens the portfolio's small waiting
+   page, which redirects to the app once its server answers, instead of a gateway error. */
+(function () {
+  "use strict";
+
+  document.addEventListener("click", function (event) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+      return;
+    }
+    var link = event.target.closest ? event.target.closest("a[data-live-go]") : null;
+    if (!link) {
+      return;
+    }
+    event.preventDefault();
+    window.open(link.getAttribute("data-live-go"), "_blank", "noopener");
+  });
+})();

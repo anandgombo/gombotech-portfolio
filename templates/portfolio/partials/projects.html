@@ -52,7 +52,7 @@
                 <span class="project-index" aria-hidden="true">{{ forloop.counter|stringformat:"02d" }}</span>
                 {% if project.is_featured %}<span class="project-flag">Featured</span>{% endif %}
                 <div class="project-inline-links">
-                  {% if project.live_url %}<a class="text-link" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.title }} live site — opens in a new tab">Live <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}
+                  {% if project.live_url %}<a class="text-link" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" data-live-go="{% url 'portfolio:wake' project.slug %}" aria-label="{{ project.title }} live site — opens in a new tab">Live <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}
                   {% if project.repo_url %}<a class="text-link" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ project.title }} repository — opens in a new tab">Code <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>{% endif %}
                 </div>
               </div>
@@ -137,7 +137,7 @@
 
               <div class="detail-links">
                 {% if project.live_url %}
-                  <a class="button button-primary button-small" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer">Visit live site <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
+                  <a class="button button-primary button-small" href="{{ project.live_url }}" target="_blank" rel="noopener noreferrer" data-live-go="{% url 'portfolio:wake' project.slug %}">Visit live site <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg></a>
                 {% endif %}
                 {% if project.repo_url %}
                   <a class="button button-secondary button-small" href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">View repository <svg class="icon icon--fill" aria-hidden="true"><use href="#icon-github"></use></svg></a>
