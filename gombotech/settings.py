@@ -24,8 +24,9 @@ def env_list(name: str, default: str = "") -> list[str]:
 
 DEBUG = env_bool("DEBUG", True)
 SECRET_KEY = os.getenv("SECRET_KEY", "dev-only-change-this-before-production-000000000000")
-if not DEBUG and (SECRET_KEY.startswith("dev-only") or len(SECRET_KEY) < 50):
-    raise ImproperlyConfigured("Set a strong SECRET_KEY (50+ characters) when DEBUG=False.")
+# 32+ chars accepts Render's generated 256-bit base64 secret (44 chars) while still rejecting weak keys.
+if not DEBUG and (SECRET_KEY.startswith("dev-only") or len(SECRET_KEY) < 32):
+    raise ImproperlyConfigured("Set a strong SECRET_KEY (32+ random characters) when DEBUG=False.")
 
 ALLOWED_HOSTS = env_list("ALLOWED_HOSTS", "localhost,127.0.0.1,[::1],testserver")
 SITE_URL = os.getenv("SITE_URL", "http://localhost:8000").rstrip("/")

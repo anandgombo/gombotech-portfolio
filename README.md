@@ -63,7 +63,7 @@ Everything public is edited in `/admin/` without touching code:
 
 ## Environment variables
 
-See `.env.example`. Key ones: `DEBUG`, `SECRET_KEY` (50+ chars required when `DEBUG=False`), `ALLOWED_HOSTS`, `SITE_URL`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `SERVE_MEDIA`, `CONTACT_*`, `EMAIL_*`, `TRUST_X_FORWARDED_FOR` (only enable behind a proxy you control).
+See `.env.example`. Key ones: `DEBUG`, `SECRET_KEY` (32+ random chars required when `DEBUG=False`; Render's generated 44-char value is fine), `ALLOWED_HOSTS`, `SITE_URL`, `CSRF_TRUSTED_ORIGINS`, `DATABASE_URL`, `SERVE_MEDIA`, `CONTACT_*`, `EMAIL_*`, `TRUST_X_FORWARDED_FOR` (only enable behind a proxy you control).
 
 When `DEBUG=False`, settings enforce HTTPS redirect, secure cookies, HSTS (preload off by default) and hashed/compressed static files via WhiteNoise.
 
@@ -87,7 +87,7 @@ Free-tier caveats: the web service sleeps after ~15 minutes idle (cold start ~30
 
 ```bash
 docker build -t gombotech-portfolio .
-docker run -p 8000:8000 -e DEBUG=False -e SECRET_KEY=<50+ chars> -e SITE_URL=https://your.domain -e ALLOWED_HOSTS=your.domain gombotech-portfolio
+docker run -p 8000:8000 -e DEBUG=False -e SECRET_KEY=<32+ random chars> -e SITE_URL=https://your.domain -e ALLOWED_HOSTS=your.domain gombotech-portfolio
 ```
 
 ## Project structure
