@@ -10,9 +10,37 @@
     </div>
 
     {% if projects %}
+      {% with status_filters=project_filters.statuses tech_filters=project_filters.technologies %}
+      {% if status_filters|length > 1 or tech_filters|length > 1 %}
+        <div class="project-filters requires-js" data-project-filters hidden>
+          <div class="filter-row">
+            {% if status_filters|length > 1 %}
+              <div class="filter-group" role="group" aria-label="Filter projects by status">
+                <button type="button" class="filter-chip is-active" data-filter-status="all" aria-pressed="true">All statuses</button>
+                {% for item in status_filters %}
+                  <button type="button" class="filter-chip" data-filter-status="{{ item.value }}" aria-pressed="false">{{ item.label }}</button>
+                {% endfor %}
+              </div>
+            {% endif %}
+            {% if tech_filters|length > 1 %}
+              <div class="filter-group" role="group" aria-label="Filter projects by technology">
+                <button type="button" class="filter-chip" data-filter-tech="all" aria-pressed="true">All tech</button>
+                {% for item in tech_filters %}
+                  <button type="button" class="filter-chip" data-filter-tech="{{ item.slug }}" aria-pressed="false">{{ item.label }}</button>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+          <div class="filter-summary">
+            <p class="filter-count" role="status" aria-live="polite" data-filter-count></p>
+            <button type="button" class="text-button" data-filter-clear hidden>Clear filters</button>
+          </div>
+        </div>
+      {% endif %}
+
       <div class="projects-grid">
         {% for project in projects %}
-          <article class="project-card {% if project.is_featured %}project-card--featured{% endif %} reveal" data-project-card aria-labelledby="project-title-{{ project.slug }}">
+          <article class="project-card {% if project.is_featured %}project-card--featured{% endif %} reveal" data-project-card data-project-status="{{ project.status }}" data-project-tech="{% for tech in project.technology_list %}{{ tech|slugify }}{% if not forloop.last %}|{% endif %}{% endfor %}" aria-labelledby="project-title-{{ project.slug }}">
             <div class="project-visual">
               {% include "portfolio/partials/project_motif.html" with project=project %}
               <span class="project-status status--{{ project.status }}"><i aria-hidden="true"></i>{{ project.get_status_display }}</span>
@@ -111,6 +139,7 @@
           <div class="project-dialog-content" data-dialog-content></div>
         </div>
       </dialog>
+      {% endwith %}
     {% else %}
       <div class="empty-state">
         <h3>Projects are on their way.</h3>

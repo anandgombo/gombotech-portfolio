@@ -10,6 +10,7 @@ Built with Django 5.2 LTS, Django REST Framework, PostgreSQL (SQLite locally), B
 - Dark / light theme (saved to localStorage, respects OS preference)
 - Accessible: skip link, focus styles, 44px touch targets, `prefers-reduced-motion`, WCAG AA contrast in both themes
 - Interactive project cards with a native `<dialog>` detail view (technologies, modules/features, honest status labels, links only when set)
+- Project filters: status and technology chips (built from published projects only) refine the grid, announce the visible count via a live region, and offer a Clear filters button; the bar is hidden without JavaScript so every card stays visible
 - Resume section with inline PDF preview, download and "last updated" date; PDF generated only from verified facts
 - Contact form: server-side validation, signed timestamp token (minimum fill time), honeypot, per-IP rate limiting, optional SMTP delivery, messages always stored in admin
 - Microsoft Learn badges shown only when the badge count is marked verified in admin
@@ -58,7 +59,7 @@ Everything public is edited in `/admin/` without touching code:
 .\.venv\Scripts\python.exe manage.py test portfolio
 ```
 
-52 tests cover home rendering, honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
+60 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
 
 ## Environment variables
 

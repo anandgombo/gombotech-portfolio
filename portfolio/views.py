@@ -8,6 +8,7 @@ from django.shortcuts import redirect, render
 from django.urls import reverse
 from django.utils.cache import patch_cache_control
 from django.utils.safestring import mark_safe
+from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import ContactForm, make_contact_token
@@ -60,14 +61,32 @@ def build_person_schema(profile, site_url):
     return mark_safe(json.dumps(data, ensure_ascii=False).replace("<", "\\u003c"))
 
 
+def build_project_filters(projects):
+    """Statuses and technologies that actually appear among published projects."""
+    statuses = {}
+    technologies = {}
+    for project in projects:
+        statuses.setdefault(project.status, project.get_status_display())
+        for tech in project.technology_list:
+            slug = slugify(tech)
+            if slug:
+                technologies.setdefault(slug, tech)
+    return {
+        "statuses": [{"value": value, "label": label} for value, label in statuses.items()],
+        "technologies": [{"slug": slug, "label": label} for slug, label in technologies.items()],
+    }
+
+
 def home_context(form=None):
     profile = SiteProfile.load()
+    projects = Project.objects.filter(is_published=True)
     return {
         "person_schema": build_person_schema(profile, settings.SITE_URL.rstrip("/")),
         "skill_categories": SkillCategory.objects.filter(is_published=True).prefetch_related(
             "skills"
         ),
-        "projects": Project.objects.filter(is_published=True),
+        "projects": projects,
+        "project_filters": build_project_filters(projects),
         "learning_items": LearningItem.objects.filter(is_published=True),
         "educations": Education.objects.filter(is_published=True),
         "resume": ResumeDocument.objects.filter(is_active=True).first(),
