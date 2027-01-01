@@ -161,28 +161,28 @@ def build_resume_pdf() -> bytes:
         (
             "LEMON ERP - ERP system inspired by Microsoft Dynamics 365 F&amp;O",
             "Python, Django, PostgreSQL, Django REST Framework, Bootstrap. Modules: Finance, Procurement, "
-            "Inventory, Sales, Warehouse and Manufacturing. Status: In Development.",
+            "Inventory, Sales, Warehouse and Manufacturing. Status: Live demo on Render.",
         ),
         (
             "LEMON CODE - Developer collaboration and project management platform",
             "Python, Django, Django REST Framework, PostgreSQL, JavaScript. Features: project management, "
-            "tasks, team collaboration, code snippets and GitHub integration. Status: In Development.",
+            "tasks, team collaboration, code snippets and GitHub integration. Status: Live demo on Render.",
         ),
         (
             "E-Commerce Platform - Full-stack e-commerce web application",
-            "Python, Django, PostgreSQL, JavaScript. Focus: product catalogue, cart and order workflows. Status: In Development.",
+            "Python, Django, PostgreSQL, JavaScript. Focus: product catalogue, cart and order workflows. Status: Live demo on Render.",
         ),
         (
             "Bank Management System - Python/Django banking application",
-            "Python, Django, PostgreSQL. Focus: customer, account and transaction workflows. Status: In Development.",
+            "Python, Django, PostgreSQL. Focus: customer, account and transaction workflows. Status: Live demo on Render.",
         ),
         (
             "Hotel Management System - Reservation and hotel operations system",
-            "Python, Django, PostgreSQL. Focus: room inventory, reservations and guest records. Status: In Development.",
+            "Python, Django, PostgreSQL. Focus: room inventory, reservations and guest records. Status: Live demo on Render.",
         ),
         (
             "College Management System - Student and academic management platform",
-            "Python, Django, PostgreSQL. Focus: student records, academic management and administration. Status: In Development.",
+            "Python, Django, PostgreSQL. Focus: student records, academic management and administration. Status: Live demo on Render.",
         ),
     ]
     for title, detail in projects:

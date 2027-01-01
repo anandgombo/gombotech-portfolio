@@ -33,6 +33,15 @@ jobs:
             "https://resume-analyzer-api-4bbu.onrender.com/"
             "https://chatbot-z3rd.onrender.com/"
             "https://chatbot-ai-7a34.onrender.com/"
+            "https://gombo-ai.onrender.com/healthz/"
+            "https://ai-job-search-automation.onrender.com/healthz/"
+            "https://e-commerce-platform-42lx.onrender.com/healthz/"
+            "https://erp-management-system-k4pe.onrender.com/healthz/"
+            "https://supermarket-management-system-essu.onrender.com/healthz/"
+            "https://bank-management-system-6ope.onrender.com/healthz/"
+            "https://hotel-management-system-3c6z.onrender.com/healthz/"
+            "https://college-management-system-n7jm.onrender.com/healthz/"
+            "https://exam-seating-management-system.onrender.com/healthz/"
           )
           # A sleeping service answers 502/503/504 (or times out) until it is booted;
           # the AI service loads a model and can take a minute or two. Keep asking for

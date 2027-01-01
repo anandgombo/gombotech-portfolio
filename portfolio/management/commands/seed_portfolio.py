@@ -247,181 +247,244 @@ PROJECTS = [
         "demo_username": "",
         "demo_password": "",
     },
-    # Projects below are in development: no public repository or live demo exists yet, so both
-    # links stay empty and the site labels them honestly as "In Development".
+    # Projects below are deployed demo builds: each links to its own GitHub repository and a
+    # free-tier Render web service that seeds a demo account on deploy.
     {
         "title": "Gombo AI",
         "slug": "gombo-ai",
-        "tagline": "An AI assistant project in development: an LLM-backed assistant behind a clean chat interface.",
+        "tagline": "A Django knowledge-base chat assistant: ask a question and get the matching article.",
         "description": (
-            "Gombo AI is an AI assistant being built under the Gombo brand. The project is in "
-            "development and its code is not public yet — no repository or live demo has been "
-            "published, so none is linked here."
+            "Gombo AI is a Django chat assistant where every answer comes from an article "
+            "library you maintain yourself. Questions are matched to articles by keyword "
+            "search (article titles weigh more than body text), and each conversation is "
+            "saved with a link to the article that answered it. It runs on SQLite with a "
+            "demo account and sample articles seeded on deploy."
         ),
-        "technologies": "Python, Django, LLM APIs",
-        "highlights": "AI assistant\nChat interface\nLLM integration",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Keyword-retrieval chat assistant\n"
+            "Article library with CRUD screens\n"
+            "Conversation history linked to its source article\n"
+            "Demo account seeded on deploy"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.CHAT,
         "is_featured": False,
         "order": 7,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/gombo-ai",
+        "live_url": "https://gombo-ai.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "AI Job Search Automation",
         "slug": "ai-job-search-automation",
-        "tagline": "Automation that helps search and shortlist job openings with AI. In development.",
+        "tagline": "Match candidate skills to job postings with a transparent score.",
         "description": (
-            "An automation project that uses AI to help search and shortlist job openings. "
-            "It is in development; the code is not public yet and no demo is hosted."
+            "AI Job Search Automation stores candidates and job postings and scores each "
+            "candidate against each job. The score is the share of required skills the "
+            "candidate lists, plus a small bonus when the preferred city matches; every "
+            "match can be recalculated from the dashboard. Demo candidates and jobs are "
+            "seeded on deploy."
         ),
-        "technologies": "Python, Automation, AI",
-        "highlights": "Job search automation\nAI-assisted shortlisting\nScheduled runs",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Candidate and job CRUD\n"
+            "Skill-overlap match score with city bonus\n"
+            "One-click re-run of all matches\n"
+            "Ranked matches per candidate"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.SCAN,
         "is_featured": False,
         "order": 8,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/ai-job-search-automation",
+        "live_url": "https://ai-job-search-automation.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "Django E-Commerce Platform",
         "slug": "e-commerce-platform",
-        "tagline": "An online store built with Django: catalogue, cart and order flow. In development.",
+        "tagline": "A Django back office for a store: categories, catalogue and orders.",
         "description": (
-            "A Django e-commerce platform in development, covering the storefront and order "
-            "flow. The repository is not public yet and no live demo is hosted."
+            "Django E-Commerce Platform is a store back office built with Django: "
+            "categories, a product catalogue with stock and active flags, and orders whose "
+            "total is calculated from the product price. The dashboard shows active "
+            "products, units in stock, order count and recent orders."
         ),
-        "technologies": "Python, Django, PostgreSQL, Bootstrap 5",
-        "highlights": "Product catalogue\nCart and checkout\nOrder management\nAdmin dashboard",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Category and product catalogue\n"
+            "Stock and active flags\n"
+            "Orders with calculated totals\n"
+            "Dashboard with recent orders"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.CART,
         "is_featured": False,
         "order": 9,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/e-commerce-platform",
+        "live_url": "https://e-commerce-platform-42lx.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "ERP Management System",
         "slug": "erp-management-system",
-        "tagline": "A Django ERP covering procurement, inventory, sales and finance. In development.",
+        "tagline": "A Django ERP starter: products, stock alerts, customers and sales orders.",
         "description": (
-            "A general ERP management system in development, following the module layout of "
-            "Dynamics 365 F&O — procurement, inventory, sales and finance. No public repository "
-            "or live demo exists yet. The deployed LEMON ERP build above is the working version "
-            "of this direction."
+            "ERP Management System is a Django ERP starter covering the inventory and "
+            "sales core: products with SKUs and reorder levels, low-stock and out-of-stock "
+            "alerts, customers, and sales orders whose totals are calculated from the "
+            "product price. Prices are shown in INR. LEMON ERP above remains the larger "
+            "ERP build; this is a focused, readable edition."
         ),
-        "technologies": "Python, Django, PostgreSQL",
-        "highlights": "Procurement\nInventory\nSales\nFinance",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Products with SKU and reorder level\n"
+            "Low-stock and out-of-stock alerts\n"
+            "Customers and sales orders\n"
+            "Open order count and confirmed order value"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.ERP,
         "is_featured": False,
         "order": 10,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/erp-management-system",
+        "live_url": "https://erp-management-system-k4pe.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "Supermarket Management System",
         "slug": "supermarket-management-system",
-        "tagline": "Stock, billing and supplier records for a supermarket. In development.",
+        "tagline": "Suppliers, barcoded products and sales that reduce stock safely.",
         "description": (
-            "A supermarket management system in development: product stock, billing and "
-            "supplier records. The code is not public yet and no demo is hosted."
+            "Supermarket Management System keeps suppliers and products (with barcode, "
+            "price and stock) and records sales against them. Each sale reduces product "
+            "stock and stock never drops below zero. The dashboard shows today's sales "
+            "value and count plus a low-stock list."
         ),
-        "technologies": "Python, Django, SQLite",
-        "highlights": "Stock management\nBilling\nSupplier records",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Supplier and product records\n"
+            "Barcodes and supplier links\n"
+            "Sales that reduce stock safely\n"
+            "Today's sales total and low-stock list"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.CART,
         "is_featured": False,
         "order": 11,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/supermarket-management-system",
+        "live_url": "https://supermarket-management-system-essu.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "Banking Management System",
         "slug": "bank-management-system",
-        "tagline": "Accounts, deposits, withdrawals and transaction history. In development.",
+        "tagline": "Customers, savings/current accounts and a transaction ledger that keeps balances right.",
         "description": (
-            "A banking management system in development covering customer accounts, deposits, "
-            "withdrawals and transaction history. No public repository or live demo exists yet."
+            "Banking Management System stores customers and their savings or current "
+            "accounts and records every deposit and withdrawal as a ledger entry that "
+            "updates the account balance. Negative amounts are refused and deleting a "
+            "transaction reverses its effect on the balance."
         ),
-        "technologies": "Python, Django, SQLite",
-        "highlights": "Customer accounts\nDeposits and withdrawals\nTransaction history",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Customers and accounts\n"
+            "Deposit and withdrawal ledger\n"
+            "Balance updates and overdraft guard\n"
+            "Dashboard with total deposits and latest transactions"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.BANK,
         "is_featured": False,
         "order": 12,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/bank-management-system",
+        "live_url": "https://bank-management-system-6ope.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "Hotel Management System",
         "slug": "hotel-management-system",
-        "tagline": "Rooms, bookings and billing for a hotel. In development.",
+        "tagline": "Rooms, guests and bookings with nights and stay totals worked out for you.",
         "description": (
-            "A hotel management system in development: room availability, bookings and "
-            "billing. The code is not public yet and no demo is hosted."
+            "Hotel Management System tracks rooms and their availability, guests and "
+            "bookings. Each booking calculates its nights and total stay value from the "
+            "room rate, and the dashboard highlights rooms free or occupied, active "
+            "bookings and upcoming arrivals."
         ),
-        "technologies": "Python, Django, SQLite",
-        "highlights": "Room availability\nBookings\nBilling",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Rooms with type, rate and status\n"
+            "Bookings with nights and total computed\n"
+            "Cancelled bookings excluded from value\n"
+            "Upcoming arrivals panel"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.HOTEL,
         "is_featured": False,
         "order": 13,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/hotel-management-system",
+        "live_url": "https://hotel-management-system-3c6z.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "College Management System",
         "slug": "college-management-system",
-        "tagline": "Students, courses, attendance and marks in one Django app. In development.",
+        "tagline": "Students, courses with credits and semester enrolments in one Django app.",
         "description": (
-            "A college management system in development: student records, courses, attendance "
-            "and marks. No public repository or live demo exists yet."
+            "College Management System keeps students, courses with credits and faculty, "
+            "and semester enrolments with grades. A student cannot be enrolled in the same "
+            "course twice, and the dashboard totals students, courses, enrolments, credits "
+            "registered and students by department."
         ),
-        "technologies": "Python, Django, SQLite",
-        "highlights": "Student records\nCourses\nAttendance\nMarks",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Students by roll number and department\n"
+            "Courses with credits and faculty\n"
+            "Enrolments with a duplicate guard\n"
+            "Students-by-department dashboard"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.COLLEGE,
         "is_featured": False,
         "order": 14,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/college-management-system",
+        "live_url": "https://college-management-system-n7jm.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
     {
         "title": "Exam Seating Management System",
         "slug": "exam-seating-management-system",
-        "tagline": "Automated exam seating plans across rooms and halls. In development.",
+        "tagline": "Exams, halls, students and seat allocations with a seating plan per exam.",
         "description": (
-            "An exam seating management system in development that prepares seating plans "
-            "across exam rooms and halls. The code is not public yet and no demo is hosted."
+            "Exam Seating Management System keeps students, halls (sized by rows and "
+            "columns) and exams with date and session, and allocates each student a seat "
+            "in a hall. Seat labels such as R2C3 are generated from the row and column, "
+            "and the dashboard lists the allocation count for every exam."
         ),
-        "technologies": "Python, Django, SQLite",
-        "highlights": "Exam rooms and halls\nSeating plan generation\nStudent allocation",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, SQLite, WhiteNoise, Gunicorn",
+        "highlights": (
+            "Students, halls and exams\n"
+            "Seat allocation with R2C3-style labels\n"
+            "Hall capacity from rows x columns\n"
+            "Allocations per exam on the dashboard"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.COLLEGE,
         "is_featured": False,
         "order": 15,
-        "repo_url": "",
-        "live_url": "",
-        "demo_username": "",
-        "demo_password": "",
+        "repo_url": "https://github.com/anandgombo/exam-seating-management-system",
+        "live_url": "https://exam-seating-management-system.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "Demo@2026",
     },
 ]
 
