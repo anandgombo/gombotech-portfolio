@@ -461,3 +461,98 @@
       });
   });
 })();
+
+/* Project filters: status + technology chips refine the grid; hidden without JS */
+(function () {
+  "use strict";
+
+  var bar = document.querySelector("[data-project-filters]");
+  if (!bar) {
+    return;
+  }
+  var cards = Array.prototype.slice.call(document.querySelectorAll("[data-project-card]"));
+  if (cards.length < 2) {
+    return;
+  }
+
+  var statusChips = Array.prototype.slice.call(bar.querySelectorAll("[data-filter-status]"));
+  var techChips = Array.prototype.slice.call(bar.querySelectorAll("[data-filter-tech]"));
+  var countEl = bar.querySelector("[data-filter-count]");
+  var clearBtn = bar.querySelector("[data-filter-clear]");
+  var state = { status: "all", tech: "all" };
+
+  function setActive(chips, attr, value) {
+    chips.forEach(function (chip) {
+      var active = chip.getAttribute(attr) === value;
+      chip.classList.toggle("is-active", active);
+      chip.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  }
+
+  function cardMatches(card) {
+    if (state.status !== "all" && card.getAttribute("data-project-status") !== state.status) {
+      return false;
+    }
+    if (state.tech !== "all") {
+      var techs = (card.getAttribute("data-project-tech") || "").split("|");
+      if (techs.indexOf(state.tech) === -1) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  function apply() {
+    var shown = 0;
+    cards.forEach(function (card) {
+      var match = cardMatches(card);
+      card.hidden = !match;
+      if (match) {
+        card.classList.remove("will-reveal");
+        shown += 1;
+      }
+    });
+    var filtered = state.status !== "all" || state.tech !== "all";
+    if (countEl) {
+      countEl.textContent = shown === 0
+        ? "No projects match these filters."
+        : "Showing " + shown + " of " + cards.length + (filtered ? " matching projects." : " projects.");
+    }
+    if (clearBtn) {
+      clearBtn.hidden = !filtered;
+    }
+  }
+
+  statusChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      state.status = chip.getAttribute("data-filter-status");
+      setActive(statusChips, "data-filter-status", state.status);
+      apply();
+    });
+  });
+
+  techChips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      state.tech = chip.getAttribute("data-filter-tech");
+      setActive(techChips, "data-filter-tech", state.tech);
+      apply();
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      state.status = "all";
+      state.tech = "all";
+      setActive(statusChips, "data-filter-status", "all");
+      setActive(techChips, "data-filter-tech", "all");
+      apply();
+      var firstChip = statusChips[0] || techChips[0];
+      if (firstChip) {
+        firstChip.focus();
+      }
+    });
+  }
+
+  bar.hidden = false;
+  apply();
+})();
