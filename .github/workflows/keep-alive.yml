@@ -34,7 +34,18 @@ jobs:
             "https://chatbot-z3rd.onrender.com/"
             "https://chatbot-ai-7a34.onrender.com/"
           )
-          for url in "${urls[@]}"; do
-            code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 90 --retry 2 --retry-delay 10 "$url" || true)
-            echo "$code $url"
-          done
+          # A sleeping service answers 502/503/504 until it is booted: keep asking
+          # (up to ~5 minutes) so the ping also wakes it, then report the code.
+          check() {
+            local url="$1" code
+            for attempt in $(seq 1 14); do
+              code=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$url" || true)
+              case "$code" in
+                502|503|504|000) sleep 8 ;;
+                *) echo "$code $url (attempt $attempt)"; return 0 ;;
+              esac
+            done
+            echo "still waking: $url"
+          }
+          for url in "${urls[@]}"; do check "$url" & done
+          wait
