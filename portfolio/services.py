@@ -1,5 +1,8 @@
 import hashlib
 import logging
+import urllib.error
+import urllib.parse
+import urllib.request
 
 from django.conf import settings
 from django.core.cache import cache
@@ -58,3 +61,48 @@ def submit_contact_message(form) -> ContactMessage:
             contact.email_status = ContactMessage.EmailStatus.FAILED
         contact.save(update_fields=["email_status"])
     return contact
+
+
+# Free Render web services sleep after a quiet spell and Render's edge answers 502/503/504
+# while the instance boots, so the portfolio asks the demo itself before linking the visitor.
+LIVE_STATUS_CACHE_SECONDS = 10
+LIVE_PROBE_TIMEOUT_SECONDS = 8
+WAKING_STATUS_CODES = {502, 503, 504}
+
+
+def is_probeable_url(url: str) -> bool:
+    parsed = urllib.parse.urlparse(url or "")
+    return parsed.scheme == "https" and (parsed.hostname or "").endswith(".onrender.com")
+
+
+def is_same_host(url: str, host: str) -> bool:
+    return urllib.parse.urlparse(url or "").hostname == (host or "").split(":")[0].lower()
+
+
+def probe_live_url(url: str) -> dict:
+    """Any HTTP answer other than a gateway error means the instance is awake."""
+    request = urllib.request.Request(
+        url, headers={"User-Agent": "gombotech-portfolio-status/1.0", "Accept": "text/html,*/*"}
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=LIVE_PROBE_TIMEOUT_SECONDS) as response:
+            status_code = response.status
+    except urllib.error.HTTPError as exc:
+        status_code = exc.code
+    except Exception:
+        return {"state": "down", "status_code": 0}
+    if status_code in WAKING_STATUS_CODES:
+        return {"state": "waking", "status_code": status_code}
+    if status_code >= 500:
+        return {"state": "down", "status_code": status_code}
+    return {"state": "ready", "status_code": status_code}
+
+
+def live_status(slug: str, url: str) -> dict:
+    key = f"live-status:{slug}"
+    cached = cache.get(key)
+    if cached is not None:
+        return cached
+    result = probe_live_url(url)
+    cache.set(key, result, LIVE_STATUS_CACHE_SECONDS)
+    return result

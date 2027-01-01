@@ -1,8 +1,10 @@
+from django.shortcuts import get_object_or_404
 from rest_framework import serializers, viewsets
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from .models import Education, LearningItem, Project, SkillCategory, SiteProfile
+from .services import is_probeable_url, is_same_host, live_status
 
 
 class SiteProfileSerializer(serializers.ModelSerializer):
@@ -68,6 +70,17 @@ class ProjectViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Project.objects.filter(is_published=True)
     serializer_class = ProjectSerializer
     lookup_field = "slug"
+
+
+class ProjectStatusView(APIView):
+    """Readiness of a project's live site, polled by the page to show "starting" instead of a gateway error."""
+
+    def get(self, request, slug):
+        project = get_object_or_404(Project, slug=slug, is_published=True)
+        # A service cannot usefully probe itself (and a single worker would only block on it).
+        if not is_probeable_url(project.live_url) or is_same_host(project.live_url, request.get_host()):
+            return Response({"slug": project.slug, "state": "unknown"})
+        return Response({"slug": project.slug, **live_status(project.slug, project.live_url)})
 
 
 class LearningItemViewSet(viewsets.ReadOnlyModelViewSet):

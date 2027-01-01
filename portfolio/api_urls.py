@@ -6,6 +6,7 @@ from .api import (
     EducationViewSet,
     LearningItemViewSet,
     ProfileView,
+    ProjectStatusView,
     ProjectViewSet,
     SkillCategoryViewSet,
 )
@@ -18,4 +19,5 @@ router.register("education", EducationViewSet, basename="education")
 
 urlpatterns = [
     path("profile/", ProfileView.as_view(), name="profile"),
+    path("projects/<slug:slug>/status/", ProjectStatusView.as_view(), name="project-status"),
 ] + router.urls

@@ -217,6 +217,81 @@
   var content = dialog.querySelector("[data-dialog-content]");
   var closeButton = dialog.querySelector("[data-dialog-close]");
 
+  /* Free-hosted demo servers sleep; the portfolio's own API probes them so the dialog
+     can say "starting up" instead of letting the visitor land on a gateway error page. */
+  var WAKE_POLL_MS = 5000;
+  var WAKE_MAX_TRIES = 36;
+  var WAKE_TEXT = {
+    checking: "Checking whether the live demo is awake\u2026",
+    waking: "Free hosting: the demo server is starting up \u2014 usually 1\u20132 minutes. This note turns green when it answers, then open the live site.",
+    ready: "Demo server is awake \u2014 the live site should open straight away.",
+    down: "The demo server has not answered yet. It may still be starting \u2014 try again in a minute."
+  };
+  var wakeTimer = null;
+
+  function stopWake() {
+    if (wakeTimer) {
+      window.clearTimeout(wakeTimer);
+      wakeTimer = null;
+    }
+  }
+
+  function startWake() {
+    stopWake();
+    var note = content.querySelector("[data-live-wake]");
+    if (!note || typeof window.fetch !== "function") {
+      return;
+    }
+    var slug = note.getAttribute("data-live-wake");
+    var tries = 0;
+
+    function show(state) {
+      note.classList.remove("is-checking", "is-waking", "is-ready", "is-down");
+      if (state === "unknown") {
+        note.hidden = true;
+        return;
+      }
+      note.hidden = false;
+      note.textContent = WAKE_TEXT[state] || WAKE_TEXT.down;
+      note.classList.add("is-" + state);
+    }
+
+    function poll() {
+      tries += 1;
+      function retry() {
+        if (tries < WAKE_MAX_TRIES) {
+          wakeTimer = window.setTimeout(poll, WAKE_POLL_MS);
+        }
+      }
+      window.fetch("/api/v1/projects/" + encodeURIComponent(slug) + "/status/", {
+        headers: { Accept: "application/json" }
+      })
+        .then(function (response) {
+          return response.ok ? response.json() : { state: "down" };
+        })
+        .then(function (data) {
+          if (note !== content.querySelector("[data-live-wake]")) {
+            return;
+          }
+          var state = data && data.state ? data.state : "down";
+          show(state);
+          if (state !== "ready") {
+            retry();
+          }
+        })
+        .catch(function () {
+          if (note !== content.querySelector("[data-live-wake]")) {
+            return;
+          }
+          show("down");
+          retry();
+        });
+    }
+
+    show("checking");
+    poll();
+  }
+
   function openProject(slug, trigger) {
     var template = document.getElementById("project-detail-" + slug);
     if (!template || !content) {
@@ -228,6 +303,7 @@
     if (closeButton) {
       closeButton.focus();
     }
+    startWake();
   }
 
   function closeProject() {
@@ -256,6 +332,7 @@
   });
 
   dialog.addEventListener("close", function () {
+    stopWake();
     var slug = dialog.dataset.trigger;
     if (content) {
       content.replaceChildren();

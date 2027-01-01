@@ -4141,3 +4141,13 @@ button {
 
 .detail-note--demo { margin-top: 18px; }
 
+/* Live demo wake-up check (shown in the project dialog) */
+.detail-note--wake { margin-top: 14px; }
+
+.detail-note--wake.is-checking,
+.detail-note--wake.is-waking { color: var(--text); }
+
+.detail-note--wake.is-ready { color: var(--accent-text); }
+
+.detail-note--wake.is-down { color: var(--text-soft); }
+

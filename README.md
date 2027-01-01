@@ -15,7 +15,7 @@ Built with Django 5.2 LTS, Django REST Framework, PostgreSQL (SQLite locally), B
 - Contact form: server-side validation, signed timestamp token (minimum fill time), honeypot, per-IP rate limiting, optional SMTP delivery, messages always stored in admin
 - Microsoft Learn badges shown only when the badge count is marked verified in admin
 - Django admin for all content: site profile, skill categories (with inline skills), projects, learning items, education, resumes, contact messages
-- REST API (read-only): `/api/v1/profile/`, `/api/v1/projects/`, `/api/v1/skills/`, `/api/v1/learning/`, `/api/v1/education/`
+- REST API (read-only): `/api/v1/profile/`, `/api/v1/projects/`, `/api/v1/skills/`, `/api/v1/learning/`, `/api/v1/education/`, plus `/api/v1/projects/<slug>/status/` (a server-side readiness check of the project's Render URL, so the project dialog can show "demo server is starting up" while a sleeping free instance boots)
 - Security headers middleware (CSP, Permissions-Policy), `nosniff`, referrer policy, COOP, X-Frame-Options
 - SEO: canonical, Open Graph, Twitter cards, JSON-LD, `/sitemap.xml`, `/robots.txt`, `site.webmanifest`, raster icons and OG cover
 - Health check at `/healthz/`
@@ -61,7 +61,7 @@ Everything public is edited in `/admin/` without touching code:
 .\.venv\Scripts\python.exe manage.py test portfolio
 ```
 
-66 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, project sync and demo-login display (card, detail dialog, API), seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
+80 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, project sync and demo-login display (card, detail dialog, API), the live-demo readiness probe (status-code mapping, caching, self-host guard) and its dialog note, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
 
 ## Environment variables
 
@@ -83,7 +83,7 @@ Included: `Dockerfile`, `.dockerignore`, `render.yaml` (Render blueprint: free w
 3. Set `SITE_URL` to your `https://<service>.onrender.com`, and `ALLOWED_HOSTS` / `CSRF_TRUSTED_ORIGINS` to the same host (HTTPS).
 4. Run `python manage.py createsuperuser` in the Render shell, then update content in admin.
 
-Free-tier caveats: the web service sleeps after ~15 minutes idle (cold start ~30-60 s); the free PostgreSQL instance expires after ~30 days; the filesystem is ephemeral, so an uploaded resume PDF in `/media` is lost on redeploy — the seed step regenerates the baseline PDF from `portfolio/documents/` on each deploy, and you can re-upload in admin (or attach a persistent disk on a paid plan). Render provides HTTPS automatically.
+Free-tier caveats: the web service sleeps after ~15 minutes idle and the first request while it boots gets Render's 502 Bad Gateway page for 1-3 minutes; the free PostgreSQL instance expires after ~30 days; the filesystem is ephemeral, so an uploaded resume PDF in `/media` is lost on redeploy — the seed step regenerates the baseline PDF from `portfolio/documents/` on each deploy, and you can re-upload in admin (or attach a persistent disk on a paid plan). Render provides HTTPS automatically.
 
 ### Option B — Docker anywhere
 

@@ -148,6 +148,10 @@
                   </p>
                 {% endif %}
               </div>
+
+              {% if project.live_url %}
+                <p class="detail-note detail-note--wake" data-live-wake="{{ project.slug }}" role="status" aria-live="polite" hidden></p>
+              {% endif %}
             </div>
           </template>
         {% endfor %}
