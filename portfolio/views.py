@@ -1,6 +1,8 @@
 import json
+from pathlib import Path
 
 from django.conf import settings
+from django.core.files.base import ContentFile
 from django.contrib import messages
 from django.db import connection
 from django.http import FileResponse, Http404, HttpResponse, JsonResponse
@@ -27,6 +29,7 @@ from .services import (
 )
 
 SUCCESS_MESSAGE = "Thanks — your message has been received."
+RESUME_BASELINE = Path(__file__).resolve().parent / "documents" / "Anand_Jaiswal_Resume.pdf"
 
 
 def build_person_schema(profile, site_url):
@@ -148,8 +151,13 @@ def contact_submit(request):
 
 def _active_resume():
     resume = ResumeDocument.objects.filter(is_active=True).first()
-    if not resume or not resume.file or not resume.file.storage.exists(resume.file.name):
+    if not resume or not resume.file:
         raise Http404("Resume is not available yet.")
+    if not resume.file.storage.exists(resume.file.name):
+        # Free hosts wipe local media on redeploy/sleep; restore the committed baseline PDF.
+        if not RESUME_BASELINE.exists():
+            raise Http404("Resume is not available yet.")
+        resume.file.save("Anand_Jaiswal_Resume.pdf", ContentFile(RESUME_BASELINE.read_bytes()), save=True)
     return resume
 
 

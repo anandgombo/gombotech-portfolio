@@ -1,6 +1,5 @@
 """Django settings for the GomboTech portfolio."""
 
-import mimetypes
 import os
 from pathlib import Path
 
@@ -10,8 +9,8 @@ from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / ".env")
-# Windows and some servers don't know .webmanifest, so WhiteNoise served it as octet-stream.
-mimetypes.add_type("application/manifest+json", ".webmanifest")
+# Render's free tier used to serve an uploaded manifest as octet-stream.
+WHITENOISE_MIMETYPES = {".webmanifest": "application/manifest+json"}
 
 
 def env_bool(name: str, default: bool = False) -> bool:

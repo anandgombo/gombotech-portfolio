@@ -163,6 +163,16 @@ class ResumeTests(TempMediaMixin, TestCase):
         self.assertIn("Anand_Jaiswal_Resume.pdf", response["Content-Disposition"])
         self.assertEqual(b"".join(response.streaming_content), PDF_BYTES)
 
+    def test_resume_file_is_restored_when_missing_from_disk(self):
+        resume = make_resume()
+        resume.file.storage.delete(resume.file.name)
+        response = self.client.get(reverse("portfolio:resume_download"))
+        self.assertEqual(response.status_code, 200)
+        body = b"".join(response.streaming_content)
+        self.assertTrue(body.startswith(b"%PDF"))
+        resume.refresh_from_db()
+        self.assertTrue(resume.file.storage.exists(resume.file.name))
+
     def test_only_one_resume_is_active(self):
         first = make_resume()
         second = make_resume()
