@@ -1,15 +1,24 @@
 ﻿# GomboTech — Portfolio of Anand Jaiswal
 
-Personal portfolio of **Anand Jaiswal** (brand: **GomboTech**) — Python Django Developer | Microsoft Dynamics 365 F&O | ERP Developer.
+[![CI](https://github.com/anandgombo/gombotech-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/anandgombo/gombotech-portfolio/actions/workflows/ci.yml)
 
-Built with Django 5.2 LTS, Django REST Framework, PostgreSQL (SQLite locally), Bootstrap-free hand-written CSS and vanilla JS, with server-rendered HTML, SEO metadata, sitemap, robots.txt, JSON-LD Person schema and a secured contact form.
+Personal portfolio of **Anand Jaiswal** (brand: **GomboTech**) — Full-Stack Developer | AI Engineer | Microsoft Dynamics 365 Developer.
+
+**Live:** https://gombotech-portfolio.onrender.com · **GitHub:** https://github.com/anandgombo
+
+![GomboTech portfolio home page](static/img/projects/gombotech-portfolio.jpg)
+
+Built with Django 5.2 LTS, Django REST Framework, PostgreSQL (SQLite locally), hand-written CSS and vanilla JS — no front-end framework or build step. Server-rendered HTML with SEO metadata, sitemap, robots.txt, JSON-LD Person schema, a secured contact form and a live GitHub dashboard.
 
 ## Features
 
-- Premium responsive single-page portfolio: hero, about, technical skills, featured projects (6), Microsoft Learn, education, resume, contact
+- Premium responsive single-page portfolio: hero, about, technical skills, Microsoft Dynamics 365, projects, live GitHub dashboard, Microsoft Learn, education, resume, contact
 - Dark / light theme (saved to localStorage, respects OS preference)
-- Accessible: skip link, focus styles, 44px touch targets, `prefers-reduced-motion`, WCAG AA contrast in both themes
-- Interactive project cards with a native `<dialog>` detail view (technologies, modules/features, honest status labels, links only when set)
+- Accessible: skip link, focus styles, 44px touch targets, `prefers-reduced-motion`, WCAG AA contrast in both themes, 12px minimum for UI text
+- **Microsoft Dynamics 365 section**: Finance & Operations, Supply Chain, Finance, Procurement & sourcing, Inventory, Product information management, Lifecycle Services, X++ fundamentals, Visual Studio & SSRS, a multi-site manufacturing case study, and the 170+ Microsoft Learn badges (shown only while the count is marked verified). Presented as learning and project-based knowledge, not client experience
+- **Live GitHub dashboard** (`GET https://api.github.com/users/anandgombo/repos` plus a public contribution-calendar mirror): public repositories, descriptions, languages, stars, forks, last push dates, contribution heatmap, language filter chips and profile statistics — all from real API data, cached for an hour with a 7-day stale fallback and a 5-minute back-off when GitHub is unreachable or rate-limited. Nothing is hard-coded: when the API has never been reachable the section shows a plain link to the profile instead
+- Interactive project cards with screenshots (bundled `static/img/projects/<slug>.jpg` or an uploaded image, else a drawn motif) and a native `<dialog>` detail view (technologies, modules/features, honest status labels, links only when set)
+- Project showcase covers 15 projects: **6 live** with verified repo + live demo links (LEMON CODE, LEMON ERP, TodoFlow, AI Resume Analyzer, AI Customer Support Chatbot, this portfolio) and **9 in development** (Gombo AI, AI Job Search Automation, Django E-Commerce Platform, ERP Management System, Supermarket Management System, Banking Management System, Hotel Management System, College Management System, Exam Seating Management System) with no links until they are actually deployed
 - Project filters: status and technology chips (built from published projects only) refine the grid, announce the visible count via a live region, and offer a Clear filters button; the bar is hidden without JavaScript so every card stays visible
 - Resume section with inline PDF preview, download and "last updated" date; PDF generated only from verified facts
 - Contact form: server-side validation, signed timestamp token (minimum fill time), honeypot, per-IP rate limiting, optional SMTP delivery, messages always stored in admin
@@ -61,7 +70,7 @@ Everything public is edited in `/admin/` without touching code:
 .\.venv\Scripts\python.exe manage.py test portfolio
 ```
 
-80 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, project sync and demo-login display (card, detail dialog, API), the live-demo readiness probe (status-code mapping, caching, self-host guard) and its dialog note, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
+97 tests cover home rendering, the GitHub dashboard (payload normalisation, fork filtering, http(s)-only homepage links, Sunday-first heatmap grouping, fresh cache, stale fallback, negative-cache back-off, live and fallback rendering), the Dynamics 365 section, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, project sync and demo-login display (card, detail dialog, API), the live-demo readiness probe (status-code mapping, caching, self-host guard) and its dialog note, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
 
 ## Environment variables
 
@@ -96,17 +105,32 @@ docker run -p 8000:8000 -e DEBUG=False -e SECRET_KEY=<32+ random chars> -e SITE_
 
 ```
 gombotech/            settings, urls, wsgi/asgi
-portfolio/            models, admin, forms, views, services, api, sitemaps, middleware, resume_builder
+portfolio/            models, admin, forms, views, services, api, github, sitemaps, middleware, resume_builder
 portfolio/management/commands/seed_portfolio.py
 portfolio/documents/  baseline resume PDF generated from verified facts
 portfolio/tests/      test suite
-templates/            base.html, 404.html, portfolio/home.html + partials
-static/               css/main.css, js/main.js, fonts (self-hosted OFL), img, site.webmanifest
+templates/            base.html, 404.html, portfolio/home.html + partials (hero, about, skills, dynamics, projects, github, learning, education, resume, contact)
+static/               css/main.css, js/main.js, fonts (self-hosted OFL), img (incl. projects/ screenshots), site.webmanifest
+.github/workflows/    ci.yml (checks, tests, production build step), keep-alive.yml (pings demo services every 10 minutes)
 ```
+
+## Continuous integration
+
+`.github/workflows/ci.yml` runs on every push to `master` and on pull requests: Django system check, `makemigrations --check --dry-run`, the full `portfolio` test suite, and the same production-mode build commands Render runs (`collectstatic`, `migrate`, `seed_portfolio`) with `DEBUG=False`.
+
+## Optional: higher GitHub API limit
+
+The dashboard works without any token (60 requests/hour per IP, cached for an hour). For 5,000 requests/hour, set a read-only environment variable `GITHUB_TOKEN` on the host — it is only sent to `api.github.com` and never reaches the browser. Without it, the stale copy or the profile-link fallback is used.
 
 ## Honesty notes
 
-- All six seeded projects are live deployments on Render; each card links to its GitHub repository and live URL. Nothing is fabricated: the links and demo logins are checked against the running services.
+- Six seeded projects are live deployments on Render; each card links to its GitHub repository and live URL. Nothing is fabricated: the links and demo logins are checked against the running services. The screenshots in `static/img/projects/` were captured from those live pages.
+- Nine further projects are listed as **In Development** with empty repo/live fields and no links, until they are actually published.
 - Demo credentials shown on the site are public, throwaway demo accounts (LEMON CODE `admin` / `Lemon-Demo-KMSJPEAf`, LEMON ERP `admin` / `LemonERP@2026`, TodoFlow `demo` / `TodoFlow@2026`). Projects without a login say so instead.
-- The "170+" Microsoft Learn badge claim is stored as unverified and stays hidden until you tick **Badge count verified** in admin.
+- The "170+" Microsoft Learn badge claim is shown only while **Badge count verified** is ticked for the site profile; untick it in admin to hide the number everywhere.
+- GitHub numbers (repositories, stars, forks, contributions) are never typed by hand — they come from the live API and the section falls back to a profile link when the API is unavailable.
 - No employment history, marks or CGPA are invented.
+
+## License
+
+[MIT](LICENSE) © Anand Jaiswal

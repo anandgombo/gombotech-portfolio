@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      DEBUG: "True"
+      PYTHONIOENCODING: utf-8
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Django system check
+        run: python manage.py check
+
+      - name: Migrations match models
+        run: python manage.py makemigrations --check --dry-run
+
+      - name: Run tests
+        run: python manage.py test portfolio -v 2
+
+      - name: Production-mode build step (collectstatic, migrate, seed)
+        env:
+          DEBUG: "False"
+          SECRET_KEY: "ci-only-secret-key-for-build-check-0123456789abcdef"
+          ALLOWED_HOSTS: "localhost,127.0.0.1"
+          SITE_URL: "https://gombotech-portfolio.onrender.com"
+          DATABASE_URL: "sqlite:///ci-build.sqlite3"
+        run: |
+          python manage.py collectstatic --noinput
+          python manage.py migrate --noinput
+          python manage.py seed_portfolio

@@ -1,0 +1,125 @@
+<section class="section section--alt section--github" id="github" aria-labelledby="github-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="section-index" aria-hidden="true">05</span>
+      <div class="section-heading">
+        <p class="eyebrow">Open source</p>
+        <h2 id="github-title">GitHub, <span class="text-gradient">live.</span></h2>
+      </div>
+      <p class="section-lead">Repositories, languages and the contribution calendar straight from the GitHub API &mdash; refreshed hourly, never edited by hand.</p>
+    </div>
+
+    {% if github %}
+    <div class="gh-stats reveal">
+      <div class="gh-stat">
+        <strong>{{ github.repo_count }}</strong>
+        <span>Public repositories</span>
+      </div>
+      <div class="gh-stat">
+        <strong>{{ github.total_stars }}</strong>
+        <span>Stars earned</span>
+      </div>
+      <div class="gh-stat">
+        <strong>{{ github.total_forks }}</strong>
+        <span>Forks</span>
+      </div>
+      {% if github.contributions %}
+      <div class="gh-stat">
+        <strong>{{ github.contributions.total }}</strong>
+        <span>Contributions, last year</span>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="gh-panels">
+      {% if github.contributions %}
+      <div class="gh-panel reveal">
+        <h3 class="gh-panel-title">Contribution calendar</h3>
+        <div class="gh-heatmap" role="img" aria-label="Contribution calendar for the last year: {{ github.contributions.total }} contributions">
+          {% for week in github.contributions.weeks %}
+          <div class="gh-heat-week">
+            {% for day in week %}
+              {% if day %}<span class="gh-heat-day gh-heat-day--{{ day.level }}" title="{{ day.count }} contribution{{ day.count|pluralize }} on {{ day.date }}"></span>{% else %}<span class="gh-heat-day gh-heat-day--empty"></span>{% endif %}
+            {% endfor %}
+          </div>
+          {% endfor %}
+        </div>
+        <p class="gh-legend" aria-hidden="true">
+          Less
+          <span class="gh-heat-day gh-heat-day--0"></span>
+          <span class="gh-heat-day gh-heat-day--1"></span>
+          <span class="gh-heat-day gh-heat-day--2"></span>
+          <span class="gh-heat-day gh-heat-day--3"></span>
+          <span class="gh-heat-day gh-heat-day--4"></span>
+          More
+        </p>
+      </div>
+      {% endif %}
+
+      {% if github.language_counts %}
+      <div class="gh-panel reveal">
+        <h3 class="gh-panel-title">Languages across public repositories</h3>
+        <ul class="gh-langs">
+          {% for lang in github.language_counts %}
+          <li class="gh-lang">
+            <span class="gh-lang-name">{{ lang.name }}</span>
+            <span class="gh-lang-bar" aria-hidden="true"><span style="width: {{ lang.percent }}%"></span></span>
+            <span class="gh-lang-count">{{ lang.count }} repo{{ lang.count|pluralize }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endif %}
+    </div>
+
+    <div class="gh-repos-head reveal">
+      <h3 class="gh-panel-title">Repositories</h3>
+      {% if github.languages %}
+      <div class="gh-filters" role="group" aria-label="Filter repositories by language">
+        <button type="button" class="filter-chip is-active" data-gh-filter="all" aria-pressed="true">All</button>
+        {% for name in github.languages %}
+        <button type="button" class="filter-chip" data-gh-filter="{{ name }}" aria-pressed="false">{{ name }}</button>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+
+    <ul class="gh-repos" data-gh-list>
+      {% for repo in github.repos %}
+      <li class="gh-repo reveal" data-lang="{{ repo.language }}">
+        <div class="gh-repo-top">
+          <a class="gh-repo-name" href="{{ repo.html_url }}" target="_blank" rel="noopener noreferrer">{{ repo.name }}</a>
+          {% if repo.homepage %}
+          <a class="gh-repo-live" href="{{ repo.homepage }}" target="_blank" rel="noopener noreferrer">
+            Live demo
+            <svg class="icon" aria-hidden="true"><use href="#icon-arrow-up-right"></use></svg>
+          </a>
+          {% endif %}
+        </div>
+        {% if repo.description %}<p class="gh-repo-desc">{{ repo.description }}</p>{% endif %}
+        <ul class="gh-repo-meta">
+          {% if repo.language %}<li>{{ repo.language }}</li>{% endif %}
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-star"></use></svg> {{ repo.stars }}</li>
+          <li><svg class="icon" aria-hidden="true"><use href="#icon-fork"></use></svg> {{ repo.forks }}</li>
+          {% if repo.pushed_at %}<li>Updated {{ repo.pushed_at }}</li>{% endif %}
+        </ul>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="gh-empty" data-gh-empty hidden>No public repositories in this language.</p>
+
+    <a class="button button-secondary button-small gh-profile-link" href="{{ github.profile_url }}" target="_blank" rel="noopener noreferrer">
+      <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+      github.com/{{ github.username }}
+    </a>
+    {% else %}
+    <div class="gh-fallback reveal">
+      <p>Live GitHub data is unavailable right now. The repositories are always visible on the profile.</p>
+      <a class="button button-secondary button-small" href="https://github.com/anandgombo" target="_blank" rel="noopener noreferrer">
+        <svg class="icon" aria-hidden="true"><use href="#icon-github"></use></svg>
+        Open GitHub profile
+      </a>
+    </div>
+    {% endif %}
+  </div>
+</section>

@@ -26,7 +26,7 @@ class SiteProfileAdmin(SingletonAdmin):
     fieldsets = (
         ("Identity", {"fields": ("full_name", "brand_name", "hero_kicker", "headline", "hero_description")}),
         ("About", {"fields": ("about_text",)}),
-        ("Contact and social links", {"fields": ("email", "github_url", "linkedin_url", "microsoft_learn_url")}),
+        ("Contact and social links", {"fields": ("email", "location", "github_url", "linkedin_url", "microsoft_learn_url")}),
         (
             "Microsoft Learn badge count",
             {
