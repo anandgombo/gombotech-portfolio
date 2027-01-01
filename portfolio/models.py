@@ -148,6 +148,10 @@ class Project(models.Model):
         BANK = "bank", "Banking"
         HOTEL = "hotel", "Hospitality"
         COLLEGE = "college", "Campus"
+        TASKS = "tasks", "Task checklist"
+        CHAT = "chat", "Chat assistant"
+        SCAN = "scan", "Resume scan"
+        SITE = "site", "Portfolio site"
 
     title = models.CharField(max_length=120)
     slug = models.SlugField(max_length=140, unique=True)
@@ -173,6 +177,16 @@ class Project(models.Model):
     is_featured = models.BooleanField(default=False)
     is_published = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
+    demo_username = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text="Public demo account username shown on the card. Leave blank when the demo needs no login.",
+    )
+    demo_password = models.CharField(
+        max_length=60,
+        blank=True,
+        help_text="Password for the public demo account. It is shown on the site, so never use a real personal password here.",
+    )
     updated_at = models.DateTimeField(auto_now=True)
 
     class Meta:
@@ -192,6 +206,10 @@ class Project(models.Model):
     @property
     def has_links(self):
         return bool(self.repo_url or self.live_url)
+
+    @property
+    def has_demo_login(self):
+        return bool(self.demo_username and self.demo_password)
 
 
 class LearningItem(models.Model):

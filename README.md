@@ -28,7 +28,7 @@ python -m venv .venv
 pip install -r requirements.txt
 copy .env.example .env        # optional for local; defaults work
 python manage.py migrate
-python manage.py seed_portfolio   # idempotent; preserves admin edits
+python manage.py seed_portfolio   # idempotent; syncs projects, preserves other admin edits
 python manage.py createsuperuser
 python manage.py runserver
 ```
@@ -45,7 +45,7 @@ Everything public is edited in `/admin/` without touching code:
 | --- | --- |
 | Site profile | Name, brand, headline, hero/about text, email, GitHub/LinkedIn/Microsoft Learn URLs, badge count (+ "Badge count verified" checkbox), SEO title/description |
 | Skill categories (+ inline skills) | Category cards and skill descriptions (no percentages) |
-| Projects | Title, tagline, description, technologies (comma-separated), highlights (one per line), status (In Development / Completed / Live / Concept), motif, year, repo URL, live URL, screenshot, featured, published, order |
+| Projects | Title, tagline, description, technologies (comma-separated), highlights (one per line), status (In Development / Completed / Live / Concept), motif, year, repo URL, live URL, demo username, demo password, screenshot, featured, published, order |
 | Learning items | Microsoft Learn / Power Platform / Azure & AI focus cards, optional credential URL and badge image |
 | Education | Degree, institution, period label or status label, description (no marks/CGPA) |
 | Resumes | Upload a PDF (max 5 MB). Mark one active; its `updated_on` date is shown on the site |
@@ -53,13 +53,15 @@ Everything public is edited in `/admin/` without touching code:
 
 `python manage.py seed_portfolio --refresh-resume` regenerates the baseline resume PDF from verified facts.
 
+`seed_portfolio` runs on every deploy. It creates the profile, skills, learning items, education and resume only when they are missing (admin edits are kept), while the **projects** list is synced from `PROJECTS` in the command so the live links and public demo logins always match the current deployments. Demo accounts are throwaway logins created by each project's own seed data and are shown on the project card and in the detail dialog.
+
 ## Tests
 
 ```powershell
 .\.venv\Scripts\python.exe manage.py test portfolio
 ```
 
-60 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
+66 tests cover home rendering, project filter helper and filter bar markup (published-only statuses/technologies, hidden-by-default bar, card data attributes, single-status and empty cases), honest content gating (unverified badge hidden, unpublished items hidden, JSON-LD escaping), custom 404, resume preview/download and single-active invariant, robots/sitemap/healthz, security headers, admin pages, models, API, project sync and demo-login display (card, detail dialog, API), seed idempotency, and the contact form (validation, token timing/expiry/tampering, honeypot, message length/links, rate limiting, email success/failure).
 
 ## Environment variables
 
@@ -104,6 +106,7 @@ static/               css/main.css, js/main.js, fonts (self-hosted OFL), img, si
 
 ## Honesty notes
 
-- All six projects are seeded as **In Development** with empty repository/live URLs; nothing is fabricated.
+- All six seeded projects are live deployments on Render; each card links to its GitHub repository and live URL. Nothing is fabricated: the links and demo logins are checked against the running services.
+- Demo credentials shown on the site are public, throwaway demo accounts (LEMON CODE `admin` / `Lemon-Demo-KMSJPEAf`, LEMON ERP `admin` / `LemonERP@2026`, TodoFlow `demo` / `TodoFlow@2026`). Projects without a login say so instead.
 - The "170+" Microsoft Learn badge claim is stored as unverified and stays hidden until you tick **Badge count verified** in admin.
 - No employment history, marks or CGPA are invented.

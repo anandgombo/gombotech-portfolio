@@ -62,6 +62,51 @@
       </div>
       <div class="room-key"><span class="key-ring"></span><div><i></i><i class="short"></i></div></div>
     </div>
+  {% elif project.motif == "tasks" %}
+    <div class="motif motif-tasks" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel tasks-panel">
+        <div class="app-panel-head"><small>Today's tasks</small><span class="panel-chip">2 done</span></div>
+        <ul class="task-list">
+          <li class="is-done"><span class="task-box"></span><i></i></li>
+          <li class="is-done"><span class="task-box"></span><i class="short"></i></li>
+          <li><span class="task-box"></span><i></i></li>
+          <li><span class="task-box"></span><i class="short"></i></li>
+        </ul>
+      </div>
+      <div class="task-float"><span class="task-float-dot"></span>Add task</div>
+    </div>
+  {% elif project.motif == "chat" %}
+    <div class="motif motif-chat" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel chat-panel">
+        <div class="app-panel-head"><small>Support chat</small><span class="panel-chip">Online</span></div>
+        <div class="chat-thread">
+          <p class="chat-bubble chat-bubble--user"><i></i><i class="short"></i></p>
+          <p class="chat-bubble chat-bubble--bot"><i></i><i></i><i class="short"></i></p>
+        </div>
+        <div class="chat-input"><span>Ask a question</span><b>&#8593;</b></div>
+      </div>
+    </div>
+  {% elif project.motif == "scan" %}
+    <div class="motif motif-scan" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel scan-panel">
+        <div class="app-panel-head"><small>Resume analysis</small><span class="panel-chip">AI review</span></div>
+        <div class="scan-file"><span class="scan-file-icon">CV</span><div><i></i><i class="short"></i></div></div>
+        <div class="scan-meter"><i style="width:78%"></i></div>
+        <div class="scan-chips"><span>Skills</span><span>Score</span><span>Summary</span></div>
+      </div>
+    </div>
+  {% elif project.motif == "site" %}
+    <div class="motif motif-site" aria-hidden="true">
+      <div class="motif-glow"></div>
+      <div class="app-panel site-panel">
+        <div class="site-bar"><span></span><span></span><span></span><em>gombotech-portfolio</em></div>
+        <div class="site-hero"><span class="site-avatar">AJ</span><div><i></i><i class="short"></i></div></div>
+        <div class="site-cards"><span></span><span></span><span></span></div>
+      </div>
+    </div>
   {% else %}
     <div class="motif motif-college" aria-hidden="true">
       <div class="motif-glow"></div>

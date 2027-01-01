@@ -3898,3 +3898,246 @@ button {
 
 
 
+
+/* ---------- Task checklist motif (TodoFlow) ---------- */
+.motif-tasks { background: radial-gradient(ellipse at 50% 50%, #141d16, #090e0b 76%); }
+
+.tasks-panel { width: min(66%, 300px); transform: translateX(-7%); }
+
+.task-list { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+
+.task-list li { display: flex; align-items: center; gap: 9px; }
+
+.task-box {
+  display: grid;
+  place-items: center;
+  width: 15px;
+  height: 15px;
+  flex: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+}
+
+.task-list li i {
+  display: block;
+  width: 64%;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.task-list li i.short { width: 40%; background: rgba(255, 255, 255, 0.12); }
+
+.task-list li.is-done .task-box {
+  border-color: #c7f43f;
+  background: rgba(199, 244, 63, 0.18);
+  color: #c7f43f;
+}
+
+.task-list li.is-done .task-box::after { content: "\2713"; font-size: 0.55rem; font-weight: 800; line-height: 1; }
+
+.task-list li.is-done i { width: 52%; background: rgba(255, 255, 255, 0.12); }
+
+.task-float {
+  position: absolute;
+  right: 8%;
+  bottom: 15%;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #d3ff5a, #9fd426);
+  color: #0b1105;
+  font-size: 0.6rem;
+  font-weight: 800;
+  transform: rotate(-4deg);
+  box-shadow: 0 16px 30px -12px rgba(199, 244, 63, 0.55);
+}
+
+.task-float-dot { width: 7px; height: 7px; border-radius: 50%; background: #0b1105; }
+
+/* ---------- Chat assistant motif ---------- */
+.motif-chat { background: radial-gradient(ellipse at 50% 50%, #131c20, #090e0b 76%); }
+
+.chat-panel { width: min(66%, 300px); transform: translateX(-6%); }
+
+.chat-thread { display: grid; gap: 8px; margin-bottom: 10px; }
+
+.chat-bubble { display: grid; gap: 4px; margin: 0; padding: 8px 10px; border-radius: 12px; }
+
+.chat-bubble i { display: block; width: 82%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.2); }
+
+.chat-bubble i.short { width: 48%; background: rgba(255, 255, 255, 0.1); }
+
+.chat-bubble--user { width: 62%; margin-left: auto; border-bottom-right-radius: 4px; background: rgba(199, 244, 63, 0.16); }
+
+.chat-bubble--user i { background: rgba(199, 244, 63, 0.55); }
+
+.chat-bubble--user i.short { background: rgba(199, 244, 63, 0.3); }
+
+.chat-bubble--bot { width: 78%; border-bottom-left-radius: 4px; background: rgba(255, 255, 255, 0.06); }
+
+.chat-input {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 6px 6px 10px;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: #8fa095;
+  font-size: 0.55rem;
+}
+
+.chat-input b {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 6px;
+  background: #c7f43f;
+  color: #0b1105;
+  font-size: 0.6rem;
+}
+
+/* ---------- Resume scan motif ---------- */
+.motif-scan { background: radial-gradient(ellipse at 50% 50%, #1a1c14, #090e0b 76%); }
+
+.scan-panel { width: min(66%, 300px); transform: translateX(-6%); }
+
+.scan-file { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+
+.scan-file-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 36px;
+  flex: none;
+  border: 1px solid rgba(199, 244, 63, 0.32);
+  border-radius: 7px;
+  background: rgba(199, 244, 63, 0.13);
+  color: #c7f43f;
+  font-family: var(--font-mono);
+  font-size: 0.55rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+.scan-file div { display: flex; flex: 1; flex-direction: column; gap: 5px; }
+
+.scan-file i { display: block; width: 62%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.24); }
+
+.scan-file i.short { width: 38%; height: 4px; background: rgba(255, 255, 255, 0.12); }
+
+.scan-meter { height: 5px; margin-bottom: 10px; overflow: hidden; border-radius: 999px; background: rgba(255, 255, 255, 0.07); }
+
+.scan-meter i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, #c7f43f, #7ee0b4); }
+
+.scan-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+
+.scan-chips span {
+  padding: 3px 8px;
+  border: 1px solid rgba(199, 244, 63, 0.24);
+  border-radius: 999px;
+  background: rgba(199, 244, 63, 0.08);
+  color: #c7f43f;
+  font-size: 0.52rem;
+  font-weight: 700;
+}
+
+/* ---------- Portfolio site motif ---------- */
+.motif-site { background: radial-gradient(ellipse at 50% 50%, #141d1a, #090e0b 76%); }
+
+.site-panel { width: min(70%, 320px); padding: 11px 12px 13px; transform: translateX(-4%); }
+
+.site-bar {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 11px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.site-bar span { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); }
+
+.site-bar em {
+  margin-left: 6px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #8fa095;
+  font-family: var(--font-mono);
+  font-size: 0.5rem;
+  font-style: normal;
+}
+
+.site-hero { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+
+.site-avatar {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #d3ff5a, #9fd426);
+  color: #0b1105;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.site-hero div { display: flex; flex: 1; flex-direction: column; gap: 5px; }
+
+.site-hero i { display: block; width: 58%; height: 5px; border-radius: 999px; background: rgba(255, 255, 255, 0.26); }
+
+.site-hero i.short { width: 36%; height: 4px; background: rgba(255, 255, 255, 0.12); }
+
+.site-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.site-cards span {
+  display: block;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(199, 244, 63, 0.16), rgba(199, 244, 63, 0.03));
+}
+
+/* ---------- Demo login block on project cards ---------- */
+.project-demo {
+  display: grid;
+  gap: 7px;
+  margin-top: 14px;
+  padding: 11px 13px;
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.project-demo-label {
+  color: var(--accent-strong);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.project-demo-rows { display: grid; gap: 6px; margin: 0; }
+
+.project-demo-row { display: flex; align-items: baseline; gap: 8px; }
+
+.project-demo-row dt { flex: none; width: 72px; color: var(--text-soft); font-size: 0.78rem; }
+
+.project-demo-row dd { margin: 0; color: var(--text); font-family: var(--font-mono); font-size: 0.85rem; word-break: break-all; }
+
+.project-demo-row dd code { font: inherit; }
+
+.project-demo--detail { margin-top: 20px; }
+
+.detail-note--demo { margin-top: 18px; }
+

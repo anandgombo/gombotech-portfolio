@@ -122,7 +122,17 @@ class ApiTests(TestCase):
         self.assertEqual(data["repo_url"], "")
         self.assertEqual(data["live_url"], "")
         self.assertFalse(data["has_links"])
+        self.assertFalse(data["has_demo_login"])
         self.assertEqual(self.client.get("/api/v1/projects/draft-project/").status_code, 404)
+
+    def test_project_detail_exposes_demo_login_when_set(self):
+        self.project.demo_username = "admin"
+        self.project.demo_password = "LemonERP@2026"
+        self.project.save()
+        data = self.client.get("/api/v1/projects/lemon-erp/").json()
+        self.assertTrue(data["has_demo_login"])
+        self.assertEqual(data["demo_username"], "admin")
+        self.assertEqual(data["demo_password"], "LemonERP@2026")
 
     def test_skills_grouped_by_published_category(self):
         response = self.client.get("/api/v1/skills/")
@@ -177,19 +187,45 @@ class SeedCommandTests(TempMediaMixin, TestCase):
 
     def test_seed_does_not_overwrite_admin_edits(self):
         call_command("seed_portfolio", verbosity=0)
+        profile = SiteProfile.load()
+        profile.headline = "Edited in admin"
+        profile.save()
+        call_command("seed_portfolio", verbosity=0)
+        profile.refresh_from_db()
+        self.assertEqual(profile.headline, "Edited in admin")
+
+    def test_seed_syncs_projects_from_code(self):
+        call_command("seed_portfolio", verbosity=0)
         project = Project.objects.get(slug="lemon-erp")
-        project.tagline = "Edited in admin"
-        project.status = Project.Status.LIVE
+        project.tagline = "Stale copy"
+        project.live_url = "https://old.example.com"
         project.save()
         call_command("seed_portfolio", verbosity=0)
         project.refresh_from_db()
-        self.assertEqual(project.tagline, "Edited in admin")
-        self.assertEqual(project.status, Project.Status.LIVE)
+        self.assertEqual(project.live_url, "https://lemon-erp-v2.onrender.com")
+        self.assertNotEqual(project.tagline, "Stale copy")
 
-    def test_seeded_facts_are_not_fabricated(self):
+    def test_seed_hides_retired_placeholder_projects(self):
         call_command("seed_portfolio", verbosity=0)
-        self.assertFalse(Project.objects.exclude(status=Project.Status.IN_DEVELOPMENT).exists())
-        self.assertFalse(Project.objects.exclude(repo_url="").exclude(live_url="").exists())
+        Project.objects.create(
+            title="E-Commerce Platform",
+            slug="e-commerce-platform",
+            tagline="Placeholder",
+            description="Placeholder",
+            technologies="Python",
+            highlights="Cart",
+        )
+        call_command("seed_portfolio", verbosity=0)
+        self.assertFalse(Project.objects.get(slug="e-commerce-platform").is_published)
+
+    def test_seeded_projects_are_live_and_link_to_real_deployments(self):
+        call_command("seed_portfolio", verbosity=0)
+        for project in Project.objects.all():
+            self.assertEqual(project.status, Project.Status.LIVE)
+            self.assertTrue(project.repo_url.startswith("https://github.com/anandgombo/"))
+            self.assertTrue(project.live_url.startswith("https://"))
+            self.assertTrue(project.live_url.endswith(".onrender.com"))
+            self.assertEqual(project.has_demo_login, bool(project.demo_username))
         profile = SiteProfile.load()
         self.assertFalse(profile.badge_count_verified)
         self.assertIsNone(profile.public_badge_count)
@@ -199,3 +235,38 @@ class SeedCommandTests(TempMediaMixin, TestCase):
         resume = ResumeDocument.objects.get(is_active=True)
         with resume.file.open("rb") as handle:
             self.assertEqual(handle.read(5), b"%PDF-")
+
+
+class ProjectDemoLoginDisplayTests(TestCase):
+    def test_demo_credentials_are_shown_for_projects_with_a_demo_account(self):
+        Project.objects.create(
+            title="LEMON ERP",
+            slug="lemon-erp",
+            tagline="ERP",
+            description="ERP",
+            technologies="Python",
+            highlights="Finance",
+            status=Project.Status.LIVE,
+            live_url="https://lemon-erp-v2.onrender.com",
+            demo_username="admin",
+            demo_password="LemonERP@2026",
+        )
+        html = self.client.get("/").content.decode()
+        self.assertIn("Demo login", html)
+        self.assertIn("LemonERP@2026", html)
+        self.assertEqual(html.count("<code>admin</code>"), 2)
+
+    def test_open_demo_says_no_sign_in_needed(self):
+        Project.objects.create(
+            title="AI Customer Support Chatbot",
+            slug="ai-customer-support-chatbot",
+            tagline="Chat",
+            description="Chat",
+            technologies="Python",
+            highlights="FAQ",
+            status=Project.Status.LIVE,
+            live_url="https://chatbot-z3rd.onrender.com",
+        )
+        html = self.client.get("/").content.decode()
+        self.assertIn("No sign-in needed", html)
+        self.assertNotIn("Demo login", html)

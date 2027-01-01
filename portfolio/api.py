@@ -28,13 +28,14 @@ class ProjectSerializer(serializers.ModelSerializer):
     technology_list = serializers.ListField(read_only=True)
     highlight_list = serializers.ListField(read_only=True)
     has_links = serializers.BooleanField(read_only=True)
+    has_demo_login = serializers.BooleanField(read_only=True)
 
     class Meta:
         model = Project
         fields = [
             "title", "slug", "tagline", "description", "technology_list", "highlight_list",
             "status", "motif", "year", "repo_url", "live_url", "screenshot", "is_featured",
-            "has_links", "updated_at",
+            "demo_username", "demo_password", "has_demo_login", "has_links", "updated_at",
         ]
 
 

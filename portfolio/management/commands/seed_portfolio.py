@@ -84,103 +84,178 @@ SKILLS = [
     },
 ]
 
-# Project details not supplied by Anand are deliberately narrow starting points.
-# Every seeded project is marked In Development and all fields remain editable in admin.
+# Project content is synced from code on every seed run, so a deploy always shows
+# the current live deployments together with their public demo logins.
+# Demo accounts are throwaway logins created by each project's own seed data.
 PROJECTS = [
+    {
+        "title": "LEMON CODE",
+        "slug": "lemon-code",
+        "tagline": "A shared workspace for developers to plan projects, track tasks and collaborate in one place.",
+        "description": (
+            "LEMON CODE is a developer collaboration and project-management SaaS. Boards, "
+            "sprints, team roles, GitHub OAuth sign-in, an AI assistant and email flows live "
+            "in one workspace, with account signup and login out of the box."
+        ),
+        "technologies": "Python, Django, Django REST Framework, PostgreSQL, Celery, Redis, JavaScript",
+        "highlights": (
+            "Kanban boards and sprints\n"
+            "Task tracking and assignment\n"
+            "GitHub OAuth sign-in\n"
+            "AI assistant\n"
+            "Team roles and permissions\n"
+            "Email notifications"
+        ),
+        "status": Project.Status.LIVE,
+        "motif": Project.Motif.CODE,
+        "is_featured": True,
+        "order": 1,
+        "repo_url": "https://github.com/anandgombo/lemon-code",
+        "live_url": "https://lemon-code.onrender.com",
+        "demo_username": "admin",
+        "demo_password": "Lemon-Demo-KMSJPEAf",
+    },
     {
         "title": "LEMON ERP",
         "slug": "lemon-erp",
         "tagline": "An ERP system inspired by the business processes behind Microsoft Dynamics 365 F&O.",
         "description": (
-            "LEMON ERP is an enterprise resource planning project that brings core business "
-            "operations into one Django-powered system. It is designed around connected modules "
-            "so data can move from procurement through inventory, sales, warehouse and "
-            "manufacturing into finance."
+            "LEMON ERP is an enterprise resource planning system that connects procurement, "
+            "inventory, warehouse, sales, manufacturing and finance in one Django-powered "
+            "product, so documents flow from one module into the next."
         ),
-        "technologies": "Python, Django, PostgreSQL, Django REST Framework, Bootstrap",
-        "highlights": "Finance\nProcurement\nInventory\nSales\nWarehouse\nManufacturing",
-        "status": Project.Status.IN_DEVELOPMENT,
+        "technologies": "Python, Django, Django REST Framework, PostgreSQL, Bootstrap 5, Chart.js",
+        "highlights": (
+            "Finance and posted journals\n"
+            "Procurement and purchase orders\n"
+            "Inventory transfers and warehouse reservations\n"
+            "Sales orders and invoicing\n"
+            "Manufacturing: BOM and production orders\n"
+            "Approval workflow"
+        ),
+        "status": Project.Status.LIVE,
         "motif": Project.Motif.ERP,
         "is_featured": True,
-        "order": 1,
-    },
-    {
-        "title": "LEMON CODE",
-        "slug": "lemon-code",
-        "tagline": "A shared workspace for developers to manage projects, tasks and reusable code.",
-        "description": (
-            "LEMON CODE is a developer collaboration and project management platform. It brings "
-            "project planning, tasks, team collaboration and code snippets into a single focused "
-            "workspace, with GitHub integration as part of the product direction."
-        ),
-        "technologies": "Python, Django, Django REST Framework, PostgreSQL, JavaScript",
-        "highlights": "Project management\nTask tracking\nTeam collaboration\nCode snippets\nGitHub integration",
-        "status": Project.Status.IN_DEVELOPMENT,
-        "motif": Project.Motif.CODE,
-        "is_featured": True,
         "order": 2,
+        "repo_url": "https://github.com/anandgombo/lemon-erp",
+        "live_url": "https://lemon-erp-v2.onrender.com",
+        "demo_username": "admin",
+        "demo_password": "LemonERP@2026",
     },
     {
-        "title": "E-Commerce Platform",
-        "slug": "e-commerce-platform",
-        "tagline": "A full-stack storefront and order-management exploration.",
+        "title": "TodoFlow",
+        "slug": "todoflow",
+        "tagline": "A Django TODO app with per-user task lists, filters and a live dashboard.",
         "description": (
-            "A full-stack e-commerce web application in development, focused on bringing product "
-            "discovery, cart and order workflows into one responsive experience."
+            "TodoFlow is a TODO application with registration and login, per-user task CRUD "
+            "and a dashboard that totals pending and completed work. The hosted demo runs on "
+            "SQLite; PostgreSQL-ready settings are included in the project."
         ),
-        "technologies": "Python, Django, PostgreSQL, JavaScript",
-        "highlights": "Product catalogue\nShopping cart\nOrder workflow\nResponsive storefront",
-        "status": Project.Status.IN_DEVELOPMENT,
-        "motif": Project.Motif.CART,
+        "technologies": "Python, Django, SQLite, PostgreSQL, Bootstrap 5, WhiteNoise",
+        "highlights": (
+            "User registration and login\n"
+            "Per-user task lists\n"
+            "Create, edit, complete and delete tasks\n"
+            "Dashboard totals and filters\n"
+            "Django admin"
+        ),
+        "status": Project.Status.LIVE,
+        "motif": Project.Motif.TASKS,
         "is_featured": False,
         "order": 3,
+        "repo_url": "https://github.com/anandgombo/deployeemnet",
+        "live_url": "https://todoflow-3gy8.onrender.com",
+        "demo_username": "demo",
+        "demo_password": "TodoFlow@2026",
     },
     {
-        "title": "Bank Management System",
-        "slug": "bank-management-system",
-        "tagline": "A Python and Django application for structured banking workflows.",
+        "title": "AI Resume Analyzer",
+        "slug": "ai-resume-analyzer",
+        "tagline": "Upload a PDF or DOCX resume and get detected skills with a weighted 0-100 score.",
         "description": (
-            "A Python/Django banking application in development, focused on structured customer, "
-            "account and transaction workflows."
+            "AI Resume Analyzer reads a resume, extracts its text, detects skills and returns "
+            "a weighted 0-100 score. A Django front end calls a FastAPI analysis service that "
+            "does the extraction and scoring."
         ),
-        "technologies": "Python, Django, PostgreSQL",
-        "highlights": "Customer records\nAccount management\nTransaction workflow\nSecure access",
-        "status": Project.Status.IN_DEVELOPMENT,
-        "motif": Project.Motif.BANK,
+        "technologies": "Python, Django, FastAPI, pdfminer.six, python-docx",
+        "highlights": (
+            "PDF and DOCX upload\n"
+            "Text extraction\n"
+            "Skill detection\n"
+            "Weighted 0-100 score\n"
+            "FastAPI analysis service"
+        ),
+        "status": Project.Status.LIVE,
+        "motif": Project.Motif.SCAN,
         "is_featured": False,
         "order": 4,
+        "repo_url": "https://github.com/anandgombo/AI-Resume-Analyzer",
+        "live_url": "https://resume-analyzer-x8wz.onrender.com",
+        "demo_username": "",
+        "demo_password": "",
     },
     {
-        "title": "Hotel Management System",
-        "slug": "hotel-management-system",
-        "tagline": "A reservation and hotel operations system for connected front-desk work.",
+        "title": "AI Customer Support Chatbot",
+        "slug": "ai-customer-support-chatbot",
+        "tagline": "A support chatbot that answers from a FAQ knowledge base and falls back to an LLM.",
         "description": (
-            "A reservation and hotel operations system in development, organising room "
-            "availability, bookings and day-to-day front-desk workflows."
+            "A customer-support chatbot: questions are matched against a FAQ knowledge base "
+            "with sentence-transformer embeddings and scored by confidence, so common questions "
+            "get an answer right away and anything else falls back to a language model. A "
+            "Django front end talks to a FastAPI service."
         ),
-        "technologies": "Python, Django, PostgreSQL",
-        "highlights": "Room inventory\nReservations\nGuest records\nOperations dashboard",
-        "status": Project.Status.IN_DEVELOPMENT,
-        "motif": Project.Motif.HOTEL,
+        "technologies": "Python, Django REST Framework, FastAPI, sentence-transformers, OpenAI",
+        "highlights": (
+            "FAQ knowledge base\n"
+            "Semantic similarity matching\n"
+            "Confidence score per answer\n"
+            "LLM fallback\n"
+            "Live chat interface"
+        ),
+        "status": Project.Status.LIVE,
+        "motif": Project.Motif.CHAT,
         "is_featured": False,
         "order": 5,
+        "repo_url": "https://github.com/anandgombo/AI-Customer-Support-Chatbot-project",
+        "live_url": "https://chatbot-z3rd.onrender.com",
+        "demo_username": "",
+        "demo_password": "",
     },
     {
-        "title": "College Management System",
-        "slug": "college-management-system",
-        "tagline": "A student and academic management platform for everyday college workflows.",
+        "title": "GomboTech Portfolio",
+        "slug": "gombotech-portfolio",
+        "tagline": "This site: a Django portfolio with a read-only REST API and admin-managed content.",
         "description": (
-            "A student and academic management platform in development, bringing academic "
-            "records and everyday college workflows together."
+            "The portfolio you are reading now. Profile, skills, projects, learning items and "
+            "the resume PDF are managed in Django admin, exposed through a read-only REST API "
+            "and rendered server-side with an accessible, responsive design."
         ),
-        "technologies": "Python, Django, PostgreSQL",
-        "highlights": "Student records\nAcademic management\nCourse and class workflows\nAdministration dashboard",
-        "status": Project.Status.IN_DEVELOPMENT,
-        "motif": Project.Motif.COLLEGE,
+        "technologies": "Python, Django, Django REST Framework, PostgreSQL, WhiteNoise",
+        "highlights": (
+            "Admin-managed content\n"
+            "Read-only REST API\n"
+            "Resume PDF download\n"
+            "SEO metadata\n"
+            "Accessible responsive design"
+        ),
+        "status": Project.Status.LIVE,
+        "motif": Project.Motif.SITE,
         "is_featured": False,
         "order": 6,
+        "repo_url": "https://github.com/anandgombo/gombotech-portfolio",
+        "live_url": "https://gombotech-portfolio.onrender.com",
+        "demo_username": "",
+        "demo_password": "",
     },
 ]
+
+# Starter placeholder projects that were seeded before the live deployments existed.
+LEGACY_PROJECT_SLUGS = (
+    "e-commerce-platform",
+    "bank-management-system",
+    "hotel-management-system",
+    "college-management-system",
+)
 
 LEARNING_ITEMS = [
     ("Dynamics 365 Finance & Operations", "Building a practical understanding of ERP processes, finance structures and configured business flows."),
@@ -210,7 +285,10 @@ EDUCATION = [
 
 
 class Command(BaseCommand):
-    help = "Create starter portfolio content without overwriting existing admin edits."
+    help = (
+        "Create starter portfolio content. Projects are synced from code; "
+        "all other existing admin edits are preserved."
+    )
 
     def add_arguments(self, parser):
         parser.add_argument(
@@ -268,8 +346,11 @@ class Command(BaseCommand):
                 created["skills"] += int(made)
 
         for project_data in PROJECTS:
-            _, made = Project.objects.get_or_create(slug=project_data["slug"], defaults=project_data)
+            _, made = Project.objects.update_or_create(
+                slug=project_data["slug"], defaults=project_data
+            )
             created["projects"] += int(made)
+        Project.objects.filter(slug__in=LEGACY_PROJECT_SLUGS).update(is_published=False)
 
         for index, (title, description) in enumerate(LEARNING_ITEMS, start=1):
             _, made = LearningItem.objects.get_or_create(
@@ -303,4 +384,8 @@ class Command(BaseCommand):
             created["resume"] += 1
 
         summary = ", ".join(f"{key}: {value}" for key, value in created.items())
-        self.stdout.write(self.style.SUCCESS(f"Seed complete ({summary}). Existing content preserved."))
+        self.stdout.write(
+            self.style.SUCCESS(
+                f"Seed complete ({summary}). Projects synced from code; other existing content preserved."
+            )
+        )

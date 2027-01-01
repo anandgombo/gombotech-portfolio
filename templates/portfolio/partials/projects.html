@@ -75,6 +75,16 @@
                 {% endfor %}
               </div>
 
+              {% if project.has_demo_login %}
+                <div class="project-demo">
+                  <span class="project-demo-label">Demo login</span>
+                  <dl class="project-demo-rows">
+                    <div class="project-demo-row"><dt>Username</dt><dd><code>{{ project.demo_username }}</code></dd></div>
+                    <div class="project-demo-row"><dt>Password</dt><dd><code>{{ project.demo_password }}</code></dd></div>
+                  </dl>
+                </div>
+              {% endif %}
+
               <div class="project-footer">
                 <button class="project-open requires-js" type="button" data-project-open="{{ project.slug }}" aria-haspopup="dialog" aria-label="Explore {{ project.title }} in detail">
                   Explore project
@@ -112,6 +122,18 @@
                   <p class="detail-status-copy">{{ project.get_status_display }}{% if project.status == "in_development" %} &mdash; being actively shaped and documented.{% endif %}</p>
                 </div>
               </div>
+
+              {% if project.has_demo_login %}
+                <div class="project-demo project-demo--detail">
+                  <span class="project-demo-label">Demo login &mdash; use it on the live site</span>
+                  <dl class="project-demo-rows">
+                    <div class="project-demo-row"><dt>Username</dt><dd><code>{{ project.demo_username }}</code></dd></div>
+                    <div class="project-demo-row"><dt>Password</dt><dd><code>{{ project.demo_password }}</code></dd></div>
+                  </dl>
+                </div>
+              {% elif project.live_url %}
+                <p class="detail-note detail-note--demo">No sign-in needed &mdash; the live demo opens directly.</p>
+              {% endif %}
 
               <div class="detail-links">
                 {% if project.live_url %}
