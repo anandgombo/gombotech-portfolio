@@ -14,6 +14,7 @@ from django.utils.text import slugify
 from django.views.decorators.http import require_GET, require_POST
 
 from .forms import ContactForm, make_contact_token
+from .github import get_github_dashboard
 from .models import (
     Education,
     LearningItem,
@@ -93,6 +94,7 @@ def home_context(form=None):
         "learning_items": LearningItem.objects.filter(is_published=True),
         "educations": Education.objects.filter(is_published=True),
         "resume": ResumeDocument.objects.filter(is_active=True).first(),
+        "github": get_github_dashboard(),
         "contact_form": form or ContactForm(),
         "contact_form_token": make_contact_token(),
     }

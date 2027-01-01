@@ -651,3 +651,43 @@
     window.open(link.getAttribute("data-live-go"), "_blank", "noopener");
   });
 })();
+
+/* GitHub dashboard: language chips filter the live repository cards */
+(function () {
+  "use strict";
+
+  var chips = Array.prototype.slice.call(document.querySelectorAll("[data-gh-filter]"));
+  var list = document.querySelector("[data-gh-list]");
+  if (!chips.length || !list) {
+    return;
+  }
+  var repos = Array.prototype.slice.call(list.querySelectorAll(".gh-repo"));
+  var empty = document.querySelector("[data-gh-empty]");
+
+  function apply(value) {
+    var shown = 0;
+    repos.forEach(function (repo) {
+      var match = value === "all" || repo.getAttribute("data-lang") === value;
+      repo.hidden = !match;
+      if (match) {
+        repo.classList.remove("will-reveal");
+        shown += 1;
+      }
+    });
+    if (empty) {
+      empty.hidden = shown !== 0;
+    }
+  }
+
+  chips.forEach(function (chip) {
+    chip.addEventListener("click", function () {
+      chips.forEach(function (other) {
+        var active = other === chip;
+        other.classList.toggle("is-active", active);
+        other.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      apply(chip.getAttribute("data-gh-filter"));
+    });
+  });
+})();
+

@@ -169,7 +169,7 @@ class SeedCommandTests(TempMediaMixin, TestCase):
             Education.objects.count(),
             ResumeDocument.objects.count(),
         )
-        self.assertEqual(counts, (1, 6, 23, 6, 4, 2, 1))
+        self.assertEqual(counts, (1, 6, 23, 15, 4, 2, 1))
 
         call_command("seed_portfolio", verbosity=0)
         self.assertEqual(
@@ -205,30 +205,43 @@ class SeedCommandTests(TempMediaMixin, TestCase):
         self.assertEqual(project.live_url, "https://lemon-erp-v2.onrender.com")
         self.assertNotEqual(project.tagline, "Stale copy")
 
-    def test_seed_hides_retired_placeholder_projects(self):
+    def test_seed_keeps_admin_projects_untouched(self):
         call_command("seed_portfolio", verbosity=0)
         Project.objects.create(
-            title="E-Commerce Platform",
-            slug="e-commerce-platform",
-            tagline="Placeholder",
-            description="Placeholder",
+            title="Admin Project",
+            slug="admin-only-project",
+            tagline="Added in admin",
+            description="Added in admin",
             technologies="Python",
             highlights="Cart",
         )
         call_command("seed_portfolio", verbosity=0)
-        self.assertFalse(Project.objects.get(slug="e-commerce-platform").is_published)
+        self.assertTrue(Project.objects.get(slug="admin-only-project").is_published)
 
     def test_seeded_projects_are_live_and_link_to_real_deployments(self):
         call_command("seed_portfolio", verbosity=0)
-        for project in Project.objects.all():
-            self.assertEqual(project.status, Project.Status.LIVE)
+        live = Project.objects.filter(status=Project.Status.LIVE)
+        planned = Project.objects.filter(status=Project.Status.IN_DEVELOPMENT)
+        self.assertEqual(live.count(), 6)
+        self.assertEqual(planned.count(), 9)
+        for project in live:
+            self.assertTrue(project.is_published)
             self.assertTrue(project.repo_url.startswith("https://github.com/anandgombo/"))
             self.assertTrue(project.live_url.startswith("https://"))
             self.assertTrue(project.live_url.endswith(".onrender.com"))
             self.assertEqual(project.has_demo_login, bool(project.demo_username))
+        # Planned projects are shown honestly: no invented repository or demo links.
+        for project in planned:
+            self.assertTrue(project.is_published)
+            self.assertEqual(project.repo_url, "")
+            self.assertEqual(project.live_url, "")
+
+    def test_seeded_badge_count_is_shown_as_verified(self):
+        call_command("seed_portfolio", verbosity=0)
         profile = SiteProfile.load()
-        self.assertFalse(profile.badge_count_verified)
-        self.assertIsNone(profile.public_badge_count)
+        self.assertTrue(profile.badge_count_verified)
+        self.assertEqual(profile.public_badge_count, 170)
+        self.assertEqual(profile.location, "Bengaluru, Karnataka, India")
 
     def test_seeded_resume_is_a_real_pdf(self):
         call_command("seed_portfolio", verbosity=0)

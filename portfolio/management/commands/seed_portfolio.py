@@ -247,15 +247,183 @@ PROJECTS = [
         "demo_username": "",
         "demo_password": "",
     },
+    # Projects below are in development: no public repository or live demo exists yet, so both
+    # links stay empty and the site labels them honestly as "In Development".
+    {
+        "title": "Gombo AI",
+        "slug": "gombo-ai",
+        "tagline": "An AI assistant project in development: an LLM-backed assistant behind a clean chat interface.",
+        "description": (
+            "Gombo AI is an AI assistant being built under the Gombo brand. The project is in "
+            "development and its code is not public yet — no repository or live demo has been "
+            "published, so none is linked here."
+        ),
+        "technologies": "Python, Django, LLM APIs",
+        "highlights": "AI assistant\nChat interface\nLLM integration",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.CHAT,
+        "is_featured": False,
+        "order": 7,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "AI Job Search Automation",
+        "slug": "ai-job-search-automation",
+        "tagline": "Automation that helps search and shortlist job openings with AI. In development.",
+        "description": (
+            "An automation project that uses AI to help search and shortlist job openings. "
+            "It is in development; the code is not public yet and no demo is hosted."
+        ),
+        "technologies": "Python, Automation, AI",
+        "highlights": "Job search automation\nAI-assisted shortlisting\nScheduled runs",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.SCAN,
+        "is_featured": False,
+        "order": 8,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "Django E-Commerce Platform",
+        "slug": "e-commerce-platform",
+        "tagline": "An online store built with Django: catalogue, cart and order flow. In development.",
+        "description": (
+            "A Django e-commerce platform in development, covering the storefront and order "
+            "flow. The repository is not public yet and no live demo is hosted."
+        ),
+        "technologies": "Python, Django, PostgreSQL, Bootstrap 5",
+        "highlights": "Product catalogue\nCart and checkout\nOrder management\nAdmin dashboard",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.CART,
+        "is_featured": False,
+        "order": 9,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "ERP Management System",
+        "slug": "erp-management-system",
+        "tagline": "A Django ERP covering procurement, inventory, sales and finance. In development.",
+        "description": (
+            "A general ERP management system in development, following the module layout of "
+            "Dynamics 365 F&O — procurement, inventory, sales and finance. No public repository "
+            "or live demo exists yet. The deployed LEMON ERP build above is the working version "
+            "of this direction."
+        ),
+        "technologies": "Python, Django, PostgreSQL",
+        "highlights": "Procurement\nInventory\nSales\nFinance",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.ERP,
+        "is_featured": False,
+        "order": 10,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "Supermarket Management System",
+        "slug": "supermarket-management-system",
+        "tagline": "Stock, billing and supplier records for a supermarket. In development.",
+        "description": (
+            "A supermarket management system in development: product stock, billing and "
+            "supplier records. The code is not public yet and no demo is hosted."
+        ),
+        "technologies": "Python, Django, SQLite",
+        "highlights": "Stock management\nBilling\nSupplier records",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.CART,
+        "is_featured": False,
+        "order": 11,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "Banking Management System",
+        "slug": "bank-management-system",
+        "tagline": "Accounts, deposits, withdrawals and transaction history. In development.",
+        "description": (
+            "A banking management system in development covering customer accounts, deposits, "
+            "withdrawals and transaction history. No public repository or live demo exists yet."
+        ),
+        "technologies": "Python, Django, SQLite",
+        "highlights": "Customer accounts\nDeposits and withdrawals\nTransaction history",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.BANK,
+        "is_featured": False,
+        "order": 12,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "Hotel Management System",
+        "slug": "hotel-management-system",
+        "tagline": "Rooms, bookings and billing for a hotel. In development.",
+        "description": (
+            "A hotel management system in development: room availability, bookings and "
+            "billing. The code is not public yet and no demo is hosted."
+        ),
+        "technologies": "Python, Django, SQLite",
+        "highlights": "Room availability\nBookings\nBilling",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.HOTEL,
+        "is_featured": False,
+        "order": 13,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "College Management System",
+        "slug": "college-management-system",
+        "tagline": "Students, courses, attendance and marks in one Django app. In development.",
+        "description": (
+            "A college management system in development: student records, courses, attendance "
+            "and marks. No public repository or live demo exists yet."
+        ),
+        "technologies": "Python, Django, SQLite",
+        "highlights": "Student records\nCourses\nAttendance\nMarks",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.COLLEGE,
+        "is_featured": False,
+        "order": 14,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
+    {
+        "title": "Exam Seating Management System",
+        "slug": "exam-seating-management-system",
+        "tagline": "Automated exam seating plans across rooms and halls. In development.",
+        "description": (
+            "An exam seating management system in development that prepares seating plans "
+            "across exam rooms and halls. The code is not public yet and no demo is hosted."
+        ),
+        "technologies": "Python, Django, SQLite",
+        "highlights": "Exam rooms and halls\nSeating plan generation\nStudent allocation",
+        "status": Project.Status.IN_DEVELOPMENT,
+        "motif": Project.Motif.COLLEGE,
+        "is_featured": False,
+        "order": 15,
+        "repo_url": "",
+        "live_url": "",
+        "demo_username": "",
+        "demo_password": "",
+    },
 ]
-
-# Starter placeholder projects that were seeded before the live deployments existed.
-LEGACY_PROJECT_SLUGS = (
-    "e-commerce-platform",
-    "bank-management-system",
-    "hotel-management-system",
-    "college-management-system",
-)
 
 LEARNING_ITEMS = [
     ("Dynamics 365 Finance & Operations", "Building a practical understanding of ERP processes, finance structures and configured business flows."),
@@ -307,22 +475,30 @@ class Command(BaseCommand):
                 "full_name": "Anand Jaiswal",
                 "brand_name": "GomboTech",
                 "hero_kicker": "Hello, I'm",
-                "headline": "Python Django Developer | Microsoft Dynamics 365 F&O | ERP Developer",
-                "hero_description": "I build business applications, enterprise solutions and practical software projects using Python, Django and Microsoft technologies.",
+                "headline": "Full-Stack Developer | AI Engineer | Microsoft Dynamics 365 Developer",
+                "hero_description": (
+                    "I build full-stack web applications, AI-powered tools and ERP systems with "
+                    "Python, Django and Microsoft technologies — from Bengaluru, India."
+                ),
                 "about_text": (
-                    "I am a BCA graduate and MCA student passionate about Python development, "
-                    "enterprise resource planning and Microsoft Dynamics 365 Finance & Operations.\n\n"
-                    "I have developed practical software projects and studied ERP business processes "
-                    "including Finance, Supply Chain Management, Procurement, Inventory and Manufacturing.\n\n"
+                    "I am Anand Jaiswal, a Full-Stack Developer and AI Engineer based in Bengaluru. "
+                    "I build with Python and Django, work with applied AI, and study Microsoft "
+                    "Dynamics 365 Finance & Operations.\n\n"
+                    "I am a BCA graduate and an MCA student (2025–2027). I have built and deployed "
+                    "real products — an ERP system, a developer collaboration platform, an AI resume "
+                    "analyzer and an AI support chatbot — and studied ERP business processes including "
+                    "Finance, Supply Chain, Procurement, Inventory and Manufacturing.\n\n"
                     "My goal is to build scalable business applications and contribute to real-world "
                     "enterprise technology projects."
                 ),
                 "email": "anandjais7530@gmail.com",
+                "location": "Bengaluru, Karnataka, India",
                 "github_url": "https://github.com/anandgombo",
                 "linkedin_url": "https://www.linkedin.com/in/anand-jaiswal-a79aa6338/",
                 "microsoft_learn_url": "https://learn.microsoft.com/en-us/users/anandjaiswal-7283/",
+                # 170+ badges as stated by Anand on his Microsoft Learn profile.
                 "badge_count": 170,
-                "badge_count_verified": False,
+                "badge_count_verified": True,
             },
         )
         created["profile"] += int(made)
@@ -350,7 +526,6 @@ class Command(BaseCommand):
                 slug=project_data["slug"], defaults=project_data
             )
             created["projects"] += int(made)
-        Project.objects.filter(slug__in=LEGACY_PROJECT_SLUGS).update(is_published=False)
 
         for index, (title, description) in enumerate(LEARNING_ITEMS, start=1):
             _, made = LearningItem.objects.get_or_create(

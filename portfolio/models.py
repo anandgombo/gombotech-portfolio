@@ -1,6 +1,8 @@
+from django.contrib.staticfiles import finders
 from django.core.exceptions import ValidationError
 from django.core.validators import FileExtensionValidator
 from django.db import models
+from django.templatetags.static import static
 from django.urls import reverse
 from django.utils import timezone
 
@@ -18,25 +20,29 @@ class SiteProfile(models.Model):
     hero_kicker = models.CharField(max_length=80, default="Hello, I'm")
     headline = models.CharField(
         max_length=220,
-        default="Python Django Developer | Microsoft Dynamics 365 F&O | ERP Developer",
+        default="Full-Stack Developer | AI Engineer | Microsoft Dynamics 365 Developer",
     )
     hero_description = models.TextField(
         default=(
-            "I build business applications, enterprise solutions and practical software "
-            "projects using Python, Django and Microsoft technologies."
+            "I build full-stack web applications, AI-powered tools and ERP systems with "
+            "Python, Django and Microsoft technologies — from Bengaluru, India."
         )
     )
     about_text = models.TextField(
         default=(
-            "I am a BCA graduate and MCA student passionate about Python development, "
-            "enterprise resource planning and Microsoft Dynamics 365 Finance & Operations.\n\n"
-            "I have developed practical software projects and studied ERP business processes "
-            "including Finance, Supply Chain Management, Procurement, Inventory and Manufacturing.\n\n"
+            "I am Anand Jaiswal, a Full-Stack Developer and AI Engineer based in Bengaluru. "
+            "I build with Python and Django, work with applied AI, and study Microsoft "
+            "Dynamics 365 Finance & Operations.\n\n"
+            "I am a BCA graduate and an MCA student (2025–2027). I have built and deployed "
+            "real products — an ERP system, a developer collaboration platform, an AI resume "
+            "analyzer and an AI support chatbot — and studied ERP business processes including "
+            "Finance, Supply Chain, Procurement, Inventory and Manufacturing.\n\n"
             "My goal is to build scalable business applications and contribute to real-world "
             "enterprise technology projects."
         )
     )
     email = models.EmailField(default="anandjais7530@gmail.com")
+    location = models.CharField(max_length=120, default="Bengaluru, Karnataka, India")
     github_url = models.URLField(default="https://github.com/anandgombo")
     linkedin_url = models.URLField(default="https://www.linkedin.com/in/anand-jaiswal-a79aa6338/")
     microsoft_learn_url = models.URLField(
@@ -53,13 +59,13 @@ class SiteProfile(models.Model):
     )
     seo_title = models.CharField(
         max_length=70,
-        default="Anand Jaiswal — Python Django Developer | GomboTech",
+        default="Anand Jaiswal — Full-Stack Developer & AI Engineer | GomboTech",
     )
     seo_description = models.CharField(
         max_length=180,
         default=(
-            "Portfolio of Anand Jaiswal, a Python Django developer and ERP enthusiast "
-            "focused on Microsoft Dynamics 365 Finance & Operations."
+            "Portfolio of Anand Jaiswal — Full-Stack Developer, AI Engineer and Microsoft "
+            "Dynamics 365 developer in Bengaluru. Python, Django, ERP and AI projects."
         ),
     )
     updated_at = models.DateTimeField(auto_now=True)
@@ -206,6 +212,16 @@ class Project(models.Model):
     @property
     def has_links(self):
         return bool(self.repo_url or self.live_url)
+
+    @property
+    def screenshot_src(self):
+        """Uploaded screenshot first, else a bundled static screenshot, else empty (motif is drawn)."""
+        if self.screenshot:
+            return self.screenshot.url
+        path = f"img/projects/{self.slug}.jpg"
+        if finders.find(path):
+            return static(path)
+        return ""
 
     @property
     def has_demo_login(self):

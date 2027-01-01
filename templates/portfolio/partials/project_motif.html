@@ -1,5 +1,5 @@
-{% if project.screenshot %}
-  <img class="project-screenshot" src="{{ project.screenshot.url }}" alt="Screenshot of {{ project.title }}" loading="lazy" decoding="async">
+{% if project.screenshot_src %}
+  <img class="project-screenshot" src="{{ project.screenshot_src }}" alt="Screenshot of {{ project.title }}" loading="lazy" decoding="async">
 {% else %}
   {% if project.motif == "erp" %}
     <div class="motif motif-erp" aria-hidden="true">

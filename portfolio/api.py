@@ -14,7 +14,7 @@ class SiteProfileSerializer(serializers.ModelSerializer):
         model = SiteProfile
         fields = [
             "full_name", "brand_name", "headline", "hero_description", "about_text",
-            "email", "github_url", "linkedin_url", "microsoft_learn_url", "badge_count",
+            "email", "location", "github_url", "linkedin_url", "microsoft_learn_url", "badge_count",
         ]
 
 
